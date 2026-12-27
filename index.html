@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AROMA RESERVE | Specialty Coffee & Lounge</title>
+  <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-nino-mtavruli/css/bpg-nino-mtavruli.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #120a07;
+      color: #f4ece6;
+      font-family: 'Noto Serif Georgian', serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ნავიგაცია */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 10%;
+      background-color: rgba(18, 10, 7, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: #e5c158;
+    }
+    nav a {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      color: #d6c5b5;
+      text-decoration: none;
+      margin-left: 35px;
+      font-size: 15px;
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #e5c158;
+    }
+
+    /* მთავარი ბანერი */
+    .hero {
+      height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      background: linear-gradient(rgba(18, 10, 7, 0.6), rgba(18, 10, 7, 0.96)), 
+                  url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+    .subtitle {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      color: #e5c158;
+      font-size: 14px;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      font-size: 52px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      color: #ffffff;
+      max-width: 850px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: #dfd1c5;
+      max-width: 580px;
+      margin-bottom: 45px;
+    }
+    .btn-luxury {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+      color: #e5c158;
+      border: 1px solid #d4af37;
+      padding: 16px 45px;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-decoration: none;
+      border-radius: 4px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+      transition: all 0.4s ease;
+    }
+    .btn-luxury:hover {
+      background: #d4af37;
+      color: #120a07;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.45);
+    }
+
+    /* მენიუს სექცია */
+    .menu-section {
+      padding: 100px 10%;
+      text-align: center;
+      background: radial-gradient(circle at top, #26160f 0%, #120a07 70%);
+    }
+    .section-title {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      font-size: 36px;
+      font-weight: normal;
+      letter-spacing: 3px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .gold-line {
+      width: 70px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 0 auto 60px;
+    }
+    .menu-grid {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ლაქშერი ბარათები */
+    .menu-card {
+      background: linear-gradient(145deg, rgba(43, 27, 19, 0.85), rgba(24, 14, 10, 0.95));
+      backdrop-filter: blur(10px);
+      padding: 38px 30px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      outline: 1px solid rgba(212, 175, 55, 0.12);
+      outline-offset: -8px;
+      border-radius: 6px;
+      width: 280px;
+      text-align: left;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: #e5c158;
+      box-shadow: 0 20px 45px rgba(212, 175, 55, 0.15);
+    }
+    .menu-card h3 {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      font-size: 21px;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      color: #f7e7ce;
+    }
+    .menu-card p {
+      color: #bfa998;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .price {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      color: #e5c158;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 12px;
+    }
+
+    /* მაგიდის დაჯავშნის ფანჯარა */
+    .booking-section {
+      background-color: #160c08;
+      padding: 100px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .booking-box {
+      max-width: 500px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(45, 28, 20, 0.9), rgba(22, 12, 8, 0.95));
+      padding: 50px 45px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      outline: 1px solid rgba(212, 175, 55, 0.15);
+      outline-offset: -10px;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .booking-box input {
+      width: 100%;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      background-color: rgba(15, 8, 6, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 4px;
+      color: #f4ece6;
+      font-family: 'Noto Serif Georgian', serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .booking-box input::placeholder {
+      color: #8f7766;
+    }
+    .booking-box input:focus {
+      border-color: #e5c158;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+    }
+    .booking-box button {
+      font-family: 'BPG Nino Mtavruli', sans-serif;
+      width: 100%;
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #120a07;
+      border: none;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 2.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .booking-box button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+    #javshnisPasuxi {
+      margin-top: 25px;
+      font-size: 15px;
+    }
+
+    /* ქვედა პანელი */
+    footer {
+      text-align: center;
+      padding: 40px;
+      background-color: #0e0705;
+      color: #8f7766;
+      font-size: 14px;
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Aroma Reserve</div>
+    <nav>
+      <a href="#menu">კოლექცია</a>
+      <a href="#booking">რეზერვაცია</a>
+      <a href="#contact">კონტაქტი</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="subtitle">Specialty Coffee &amp; Lounge</div>
+    <h1>ხელოვნება ყოველ ფინჯანში</h1>
+    <p>იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და დახვეწილი ატმოსფერო განსაკუთრებული შეხვედრებისთვის.</p>
+    <a href="#booking" class="btn-luxury">მაგიდის რეზერვაცია</a>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <h2 class="section-title">რჩეული მენიუ</h2>
+    <div class="gold-line"></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>ეთიოპია ირგაჩეფე</h3>
+        <p>ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.</p>
+        <div class="price">12.00 ₾</div>
+      </div>
+      <div class="menu-card">
+        <h3>ოქროს ლატე</h3>
+        <p>ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.</p>
+        <div class="price">14.00 ₾</div>
+      </div>
+      <div class="menu-card">
+        <h3>ტრიუფელის ტარტი</h3>
+        <p>ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.</p>
+        <div class="price">18.00 ₾</div>
+      </div>
+      <div class="menu-card">
+        <h3>ფრანგული მაკარონი</h3>
+        <p>ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.</p>
+        <div class="price">16.00 ₾</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="booking-section">
+    <h2 class="section-title">პერსონალური რეზერვაცია</h2>
+    <div class="gold-line"></div>
+    <div class="booking-box">
+      <input type="text" id="stumrisSaxeli" placeholder="სახელი და გვარი">
+      <input type="number" id="stumrebisRaodenoba" placeholder="სტუმრების რაოდენობა">
+      <input type="time" id="dro">
+      <button onclick="dajavshne()">დაჯავშნის დადასტურება</button>
+      <div id="javshnisPasuxi"></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>ჭავჭავაძის გამზირი №34 &nbsp;|&nbsp; +995 555 00 11 22 &nbsp;|&nbsp; 10:00 – 00:00</p>
+  </footer>
+
+  <script>
+    function dajavshne() {
+      let saxeli = document.getElementById("stumrisSaxeli").value;
+      let raodenoba = document.getElementById("stumrebisRaodenoba").value;
+      let dro = document.getElementById("dro").value;
+      let pasuxi = document.getElementById("javshnisPasuxi");
+
+      if (saxeli === "" || raodenoba <= 0 || dro === "") {
+        pasuxi.innerText = "გთხოვთ, შეავსოთ ყველა სავალდებულო ველი.";
+        pasuxi.style.color = "#ef4444";
+      } else {
+        pasuxi.innerText = "პატივცემულო " + saxeli + ", თქვენი მაგიდა (" + raodenoba + " პერსონა) დაჯავშნილია " + dro + " საათზე.";
+        pasuxi.style.color = "#e5c158";
+      }
+    }
+  </script>
+
+</body>
+</html>
