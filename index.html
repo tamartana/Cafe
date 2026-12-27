@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aroma Reserve | ყავის სახლის ჩანაწერები</title>
-  <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-nino-elite-cond/css/bpg-nino-elite-cond.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marck+Script&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
+  <title>FLORA BOUTIQUE | საავტორო ყვავილების სახლი</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -15,23 +14,11 @@
     html {
       scroll-behavior: smooth;
     }
-
-    /* კრემისფერ-ყავისფერი რვეული მუქი მწვანე უჯრებით */
     body {
-      background-color: #efe5d5;
-      background-image: 
-        linear-gradient(90deg, transparent 78px, #8c4a27 78px, #8c4a27 80px, transparent 80px),
-        linear-gradient(rgba(26, 77, 46, 0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26, 77, 46, 0.22) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
-      color: #3e2723;
-      font-family: 'Noto Serif Georgian', serif;
-      line-height: 28px;
-    }
-
-    .notebook-page {
-      padding-left: 108px;
-      padding-right: 8%;
+      background-color: #faf7f5;
+      color: #2d3436;
+      font-family: 'Noto Sans Georgian', sans-serif;
+      line-height: 1.7;
     }
 
     /* ნავიგაცია */
@@ -39,19 +26,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 8% 18px 108px;
-      background-color: rgba(239, 229, 213, 0.94);
-      border-bottom: 2px dashed #1a4d2e;
+      padding: 20px 8%;
+      background-color: rgba(250, 247, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eadfd8;
       position: sticky;
       top: 0;
       z-index: 100;
     }
     .logo {
-      font-family: 'Caveat', cursive;
-      font-size: 32px;
-      font-weight: 700;
-      color: #1a4d2e;
-      transform: rotate(-2deg);
+      font-family: 'Cormorant Garamond', 'Noto Sans Georgian', serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #4a6b53;
     }
     .nav-group {
       display: flex;
@@ -59,404 +47,474 @@
       gap: 24px;
     }
     nav a {
-      font-family: 'BPG Nino Elite Cond', 'Marck Script', cursive;
-      color: #3e2723;
+      color: #4a4a4a;
       text-decoration: none;
-      margin-left: 26px;
-      font-size: 20px;
-      border-bottom: 2px solid transparent;
-      transition: all 0.25s ease;
+      margin-left: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.3s ease;
     }
     nav a:hover {
-      color: #1a4d2e;
-      border-bottom: 2px solid #8c4a27;
+      color: #c97b84;
     }
 
-    /* რვეულის სტილის ენის გადამრთველი */
+    /* ენის გადამრთველი */
     .lang-switch {
       display: flex;
-      border: 1.5px solid #1a4d2e;
-      background-color: #f9f4eb;
-      box-shadow: 3px 3px 0px #8c4a27;
-      border-radius: 3px;
-      overflow: hidden;
+      background-color: #f0e6e1;
+      border-radius: 50px;
+      padding: 3px;
+      border: 1px solid #e2d1c9;
     }
     .lang-btn {
       background: transparent;
       border: none;
-      color: #3e2723;
-      padding: 4px 11px;
-      font-family: 'Caveat', cursive;
-      font-size: 18px;
+      color: #5c5c5c;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
     .lang-btn.active {
-      background-color: #1a4d2e;
-      color: #f7f1e5;
+      background-color: #4a6b53;
+      color: #ffffff;
     }
 
     /* მთავარი ბანერი */
     .hero {
-      padding: 64px 0 48px;
-      max-width: 820px;
+      padding: 90px 8%;
+      text-align: center;
+      background: linear-gradient(rgba(250, 247, 245, 0.84), rgba(250, 247, 245, 0.92)),
+                  url('https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1600&q=80') center/cover;
     }
-    .hand-date {
-      font-family: 'Caveat', cursive;
-      font-size: 25px;
-      color: #1a4d2e;
-      margin-bottom: 8px;
-      transform: rotate(-1deg);
+    .botanical-tag {
       display: inline-block;
-    }
-    .hero h1 {
-      font-family: 'BPG Nino Elite Cond', 'Marck Script', cursive;
-      font-size: 52px;
-      line-height: 58px;
-      color: #2c1810;
+      background-color: #e8f0ea;
+      color: #4a6b53;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
       margin-bottom: 18px;
     }
-    .coffee-stain-highlight {
-      background: linear-gradient(transparent 52%, rgba(26, 77, 46, 0.22) 52%);
-      padding: 0 8px;
-      color: #1a4d2e;
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 700;
+      color: #2c3e32;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      line-height: 1.3;
+    }
+    .hero h1 span {
+      color: #c97b84;
     }
     .hero p {
       font-size: 17px;
-      color: #4e342e;
-      margin-bottom: 30px;
-      max-width: 620px;
+      color: #5a625d;
+      max-width: 580px;
+      margin: 0 auto 36px;
     }
-    .btn-notebook {
+    .btn-floral {
       display: inline-block;
-      background-color: #1a4d2e;
-      color: #f7f1e5;
-      font-family: 'BPG Nino Elite Cond', 'Caveat', cursive;
-      font-size: 23px;
-      padding: 10px 32px;
+      background-color: #4a6b53;
+      color: #ffffff;
+      padding: 15px 38px;
+      border-radius: 50px;
       text-decoration: none;
-      border-radius: 3px;
-      box-shadow: 4px 4px 0px #8c4a27;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 10px 25px rgba(74, 107, 83, 0.25);
+      transition: all 0.3s ease;
     }
-    .btn-notebook:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #8c4a27;
+    .btn-floral:hover {
+      background-color: #c97b84;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(201, 123, 132, 0.3);
     }
 
-    /* სექციები */
-    section {
-      padding: 46px 0;
+    /* თაიგულების კატალოგი */
+    .catalog {
+      padding: 80px 8%;
+      text-align: center;
     }
     .section-title {
-      font-family: 'BPG Nino Elite Cond', 'Marck Script', cursive;
-      font-size: 36px;
-      color: #1a4d2e;
-      margin-bottom: 32px;
-      display: inline-block;
-      border-bottom: 2px solid #8c4a27;
+      font-size: 32px;
+      color: #2c3e32;
+      margin-bottom: 12px;
     }
-
-    /* მენიუს ბარათები */
-    .menu-grid {
+    .section-sub {
+      color: #777777;
+      font-size: 15px;
+      margin-bottom: 50px;
+    }
+    .bouquet-grid {
       display: flex;
       gap: 28px;
+      justify-content: center;
       flex-wrap: wrap;
     }
-    .menu-card {
-      position: relative;
-      background-color: #f9f4eb;
-      border: 1.5px solid #1a4d2e;
-      padding: 28px 24px;
-      width: 270px;
-      box-shadow: 5px 5px 0px rgba(62, 39, 35, 0.25);
-      transform: rotate(-0.8deg);
-      transition: transform 0.25s ease;
-      line-height: 1.65;
+    .bouquet-card {
+      background-color: #ffffff;
+      border: 1px solid #efe6e1;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 280px;
+      text-align: left;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .menu-card:nth-child(even) {
-      background-color: #f3ead8;
-      transform: rotate(0.9deg);
+    .bouquet-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(74, 107, 83, 0.12);
     }
-    .menu-card:hover {
-      transform: rotate(0deg) scale(1.03);
-      z-index: 10;
+    .bouquet-img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
     }
-    .menu-card::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 72px;
-      height: 20px;
-      background-color: rgba(26, 77, 46, 0.18);
-      border: 1px dashed rgba(26, 77, 46, 0.35);
+    .bouquet-info {
+      padding: 24px;
     }
-    .menu-card h3 {
-      font-family: 'BPG Nino Elite Cond', 'Caveat', cursive;
-      font-size: 26px;
-      color: #2c1810;
-      margin-bottom: 10px;
+    .bouquet-info h3 {
+      font-size: 19px;
+      color: #2c3e32;
+      margin-bottom: 8px;
     }
-    .menu-card p {
+    .bouquet-info p {
       font-size: 14px;
-      color: #5d4037;
+      color: #6b7280;
       margin-bottom: 18px;
     }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f3ece8;
+      padding-top: 14px;
+    }
     .price {
-      font-family: 'Caveat', cursive;
-      font-size: 26px;
+      font-size: 18px;
       font-weight: 700;
-      color: #1a4d2e;
-      border-top: 1px dashed #8c4a27;
-      padding-top: 8px;
+      color: #4a6b53;
+    }
+    .select-btn {
+      background-color: #fdf2f4;
+      color: #c97b84;
+      border: 1px solid #f3d5da;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .select-btn:hover {
+      background-color: #c97b84;
+      color: #ffffff;
     }
 
-    /* მაგიდის რეზერვაცია */
-    .booking-box {
-      max-width: 470px;
-      background-color: #f9f4eb;
-      border: 2px solid #1a4d2e;
-      padding: 36px 32px;
-      box-shadow: 7px 7px 0px #8c4a27;
-      line-height: 1.6;
+    /* შეკვეთის კალკულატორი */
+    .order-section {
+      background-color: #f3ece8;
+      padding: 80px 20px;
+      text-align: center;
     }
-    .booking-box input {
+    .order-box {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 42px 36px;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.05);
+      text-align: left;
+    }
+    .order-box label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c3e32;
+      margin-bottom: 6px;
+    }
+    .order-box select, .order-box input[type="text"] {
       width: 100%;
-      padding: 10px 6px;
-      margin-bottom: 20px;
-      border: none;
-      border-bottom: 2px dashed #1a4d2e;
-      background: transparent;
-      color: #2c1810;
-      font-size: 16px;
-      font-family: 'Noto Serif Georgian', serif;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      border: 1px solid #e2d5ce;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      background-color: #faf7f5;
       outline: none;
     }
-    .booking-box input::placeholder {
-      color: #8d6e63;
-    }
-    .booking-box input:focus {
-      border-bottom: 2px solid #8c4a27;
-    }
-    .booking-box button {
-      width: 100%;
-      background-color: #1a4d2e;
-      color: #f7f1e5;
-      border: none;
-      padding: 12px;
-      font-family: 'BPG Nino Elite Cond', 'Caveat', cursive;
-      font-size: 24px;
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: #4a4a4a;
       cursor: pointer;
-      border-radius: 3px;
-      box-shadow: 4px 4px 0px #8c4a27;
-      transition: transform 0.2s ease;
     }
-    .booking-box button:hover {
-      transform: translate(-2px, -2px);
+    .order-box button {
+      width: 100%;
+      background-color: #4a6b53;
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
     }
-    #javshnisPasuxi {
-      margin-top: 18px;
-      font-size: 15px;
+    .order-box button:hover {
+      background-color: #3a5642;
+    }
+    #orderResult {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
       font-weight: 600;
+      display: none;
     }
 
     footer {
-      padding: 26px 8% 26px 108px;
-      border-top: 2px dashed #1a4d2e;
-      color: #4e342e;
-      font-size: 15px;
-      margin-top: 36px;
+      text-align: center;
+      padding: 32px 20px;
+      background-color: #2c3e32;
+      color: #e8f0ea;
+      font-size: 14px;
     }
 
     @media (max-width: 768px) {
       header { flex-direction: column; gap: 12px; }
       nav a { margin: 0 10px; }
-    }
-    @media (max-width: 600px) {
-      body {
-        background-image: 
-          linear-gradient(90deg, transparent 28px, #8c4a27 28px, #8c4a27 30px, transparent 30px),
-          linear-gradient(rgba(26, 77, 46, 0.22) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(26, 77, 46, 0.22) 1px, transparent 1px);
-      }
-      .notebook-page, header, footer {
-        padding-left: 44px;
-      }
-      .hero h1 {
-        font-size: 38px;
-        line-height: 44px;
-      }
+      .hero h1 { font-size: 32px; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">✎ Aroma Reserve</div>
+    <div class="logo">🌿 FLORA BOUTIQUE</div>
     <div class="nav-group">
       <nav>
-        <a href="#menu" id="nav-menu">კოლექცია</a>
-        <a href="#booking" id="nav-booking">რეზერვაცია</a>
-        <a href="#contact" id="nav-contact">კონტაქტი</a>
+        <a href="#catalog" id="nav-cat">თაიგულები</a>
+        <a href="#order" id="nav-ord">შეკვეთა</a>
+        <a href="#contact" id="nav-con">კონტაქტი</a>
       </nav>
       <div class="lang-switch">
-        <button class="lang-btn active" id="btn-ka" onclick="setCafeLang('ka')">KA</button>
-        <button class="lang-btn" id="btn-en" onclick="setCafeLang('en')">EN</button>
+        <button class="lang-btn active" id="btn-ka" onclick="setFlowerLang('ka')">KA</button>
+        <button class="lang-btn" id="btn-en" onclick="setFlowerLang('en')">EN</button>
       </div>
     </div>
   </header>
 
-  <div class="notebook-page">
-    <section class="hero">
-      <div class="hand-date" id="hero-sub">Specialty Coffee &amp; Lounge — ჩანაწერები</div>
-      <h1 id="hero-title">ხელოვნება <span class="coffee-stain-highlight">ყოველ ფინჯანში</span></h1>
-      <p id="hero-desc">იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და მყუდრო ატმოსფერო განსაკუთრებული შეხვედრებისთვის.</p>
-      <a href="#booking" class="btn-notebook" id="hero-btn">მაგიდის რეზერვაცია →</a>
-    </section>
+  <section class="hero">
+    <div class="botanical-tag" id="hero-tag">✦ ახალი სეზონური კოლექცია</div>
+    <h1 id="hero-title">აჩუქეთ ემოცია <span>ცოცხალი ყვავილებით</span></h1>
+    <p id="hero-desc">საავტორო ფლორისტიკა, იშვიათი ჯიშის პიონები და სწრაფი მიტანის სერვისი მთელი ქალაქის მასშტაბით.</p>
+    <a href="#order" class="btn-floral" id="hero-btn">თაიგულის შეკვეთა</a>
+  </section>
 
-    <section id="menu">
-      <h2 class="section-title" id="menu-title">რჩეული მენიუ</h2>
-      <div class="menu-grid">
-        <div class="menu-card">
-          <h3 id="item1-title">ეთიოპია ირგაჩეფე</h3>
-          <p id="item1-desc">ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.</p>
-          <div class="price" id="item1-price">12.00 ₾</div>
-        </div>
-        <div class="menu-card">
-          <h3 id="item2-title">ოქროს ლატე</h3>
-          <p id="item2-desc">ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.</p>
-          <div class="price" id="item2-price">14.00 ₾</div>
-        </div>
-        <div class="menu-card">
-          <h3 id="item3-title">ტრიუფელის ტარტი</h3>
-          <p id="item3-desc">ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.</p>
-          <div class="price" id="item3-price">18.00 ₾</div>
-        </div>
-        <div class="menu-card">
-          <h3 id="item4-title">ფრანგული მაკარონი</h3>
-          <p id="item4-desc">ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.</p>
-          <div class="price" id="item4-price">16.00 ₾</div>
+  <section id="catalog" class="catalog">
+    <h2 class="section-title" id="cat-title">პოპულარული თაიგულები</h2>
+    <p class="section-sub" id="cat-sub">თითოეული კომპოზიცია იქმნება ინდივიდუალურად, ახლად მოჭრილი ყვავილებისგან</p>
+
+    <div class="bouquet-grid">
+      <div class="bouquet-card">
+        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" alt="Pink Peonies" class="bouquet-img">
+        <div class="bouquet-info">
+          <h3 id="b1-title">ვარდისფერი პიონები</h3>
+          <p id="b1-desc">ნაზი სურნელოვანი პიონებისა და ევკალიპტის ჰაეროვანი კომპოზიცია.</p>
+          <div class="price-row">
+            <span class="price" id="b1-price">85 ₾</span>
+            <button class="select-btn" onclick="chooseBouquet(85)" id="b1-btn">არჩევა</button>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section id="booking">
-      <h2 class="section-title" id="booking-title">პერსონალური რეზერვაცია</h2>
-      <div class="booking-box">
-        <input type="text" id="stumrisSaxeli" placeholder="სახელი და გვარი...">
-        <input type="number" id="stumrebisRaodenoba" placeholder="სტუმრების რაოდენობა...">
-        <input type="time" id="dro">
-        <button onclick="dajavshne()" id="booking-btn">დაჯავშნის დადასტურება</button>
-        <div id="javshnisPasuxi"></div>
+      <div class="bouquet-card">
+        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=600&q=80" alt="White Roses" class="bouquet-img">
+        <div class="bouquet-info">
+          <h3 id="b2-title">თეთრი სამეფო ვარდები</h3>
+          <p id="b2-desc">25 ეკვადორული თეთრი ვარდი აბრეშუმის ლენტით შეკრული.</p>
+          <div class="price-row">
+            <span class="price" id="b2-price">120 ₾</span>
+            <button class="select-btn" onclick="chooseBouquet(120)" id="b2-btn">არჩევა</button>
+          </div>
+        </div>
       </div>
-    </section>
-  </div>
+
+      <div class="bouquet-card">
+        <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=600&q=80" alt="Spring Mix" class="bouquet-img">
+        <div class="bouquet-info">
+          <h3 id="b3-title">გაზაფხულის მიქსი</h3>
+          <p id="b3-desc">ტიტების, რანუნკულუსისა და მინდვრის ყვავილების ფერადი თაიგული.</p>
+          <div class="price-row">
+            <span class="price" id="b3-price">65 ₾</span>
+            <button class="select-btn" onclick="chooseBouquet(65)" id="b3-btn">არჩევა</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="order-section">
+    <h2 class="section-title" id="ord-title">ონლაინ შეკვეთა</h2>
+    <p class="section-sub" id="ord-sub">აირჩიეთ სასურველი თაიგული და გამოთვალეთ სრული ღირებულება</p>
+
+    <div class="order-box">
+      <label id="lbl-select">აირჩიეთ თაიგული:</label>
+      <select id="bouquetSelect">
+        <option value="85" id="opt1">ვარდისფერი პიონები — 85 ₾</option>
+        <option value="120" id="opt2">თეთრი სამეფო ვარდები — 120 ₾</option>
+        <option value="65" id="opt3">გაზაფხულის მიქსი — 65 ₾</option>
+      </select>
+
+      <label id="lbl-address">მიტანის მისამართი:</label>
+      <input type="text" id="deliveryAddress" placeholder="მაგ: ვაკე, აბაშიძის №12">
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="giftCard">
+        <span id="lbl-card">მისალოცი ბარათის დამატება (+10 ₾)</span>
+      </label>
+
+      <button onclick="placeFlowerOrder()" id="ord-btn">შეკვეთის გაფორმება</button>
+      <div id="orderResult"></div>
+    </div>
+  </section>
 
   <footer id="contact">
-    <p id="footer-text">📍 ჭავჭავაძის გამზირი №34 &nbsp;|&nbsp; 📞 +995 555 00 11 22 &nbsp;|&nbsp; 🕒 10:00 – 00:00</p>
+    <p id="footer-info">🌸 ვაკე, ფალიაშვილის ქ. №18 &nbsp;|&nbsp; 📞 +995 555 22 33 44 &nbsp;|&nbsp; 🕒 09:00 – 22:00</p>
   </footer>
 
   <script>
-    let cafeLang = 'ka';
+    let flowerLang = 'ka';
 
-    function setCafeLang(lang) {
-      cafeLang = lang;
+    function chooseBouquet(price) {
+      document.getElementById('bouquetSelect').value = price;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setFlowerLang(lang) {
+      flowerLang = lang;
       document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('javshnisPasuxi').innerText = '';
+      document.getElementById('orderResult').style.display = 'none';
 
       if (lang === 'en') {
-        document.getElementById('nav-menu').innerText = 'Collection';
-        document.getElementById('nav-booking').innerText = 'Reservation';
-        document.getElementById('nav-contact').innerText = 'Contact';
+        document.getElementById('nav-cat').innerText = 'Bouquets';
+        document.getElementById('nav-ord').innerText = 'Order';
+        document.getElementById('nav-con').innerText = 'Contact';
 
-        document.getElementById('hero-sub').innerText = 'Specialty Coffee & Lounge — Barista Notes';
-        document.getElementById('hero-title').innerHTML = 'Artistry <span class="coffee-stain-highlight">in Every Cup</span>';
-        document.getElementById('hero-desc').innerText = 'Rare single-origin roasted coffee, artisanal desserts, and a cozy notebook-inspired atmosphere for special gatherings.';
-        document.getElementById('hero-btn').innerText = 'Reserve a Table →';
+        document.getElementById('hero-tag').innerText = '✦ NEW SEASONAL COLLECTION';
+        document.getElementById('hero-title').innerHTML = 'Gift Pure Emotion with <span>Fresh Flowers</span>';
+        document.getElementById('hero-desc').innerText = 'Artisanal floristry, rare fragrant peonies, and fast same-day delivery across the city.';
+        document.getElementById('hero-btn').innerText = 'Order a Bouquet';
 
-        document.getElementById('menu-title').innerText = 'Curated Menu';
-        document.getElementById('item1-title').innerText = 'Ethiopia Yirgacheffe';
-        document.getElementById('item1-desc').innerText = 'Hand-poured filter coffee with delicate notes of jasmine and bergamot.';
-        document.getElementById('item1-price').innerText = '$4.50';
+        document.getElementById('cat-title').innerText = 'Popular Bouquets';
+        document.getElementById('cat-sub').innerText = 'Each arrangement is handcrafted individually from freshly cut blooms';
 
-        document.getElementById('item2-title').innerText = 'Golden Latte';
-        document.getElementById('item2-desc').innerText = 'Double espresso infused with Madagascar vanilla and velvety micro-foam.';
-        document.getElementById('item2-price').innerText = '$5.20';
+        document.getElementById('b1-title').innerText = 'Pink Peonies';
+        document.getElementById('b1-desc').innerText = 'Delicate arrangement of fragrant pink peonies and fresh eucalyptus.';
+        document.getElementById('b1-price').innerText = '$32';
+        document.getElementById('b1-btn').innerText = 'Select';
 
-        document.getElementById('item3-title').innerText = 'Truffle Tart';
-        document.getElementById('item3-desc').innerText = 'Rich Belgian dark chocolate ganache finished with edible gold leaf.';
-        document.getElementById('item3-price').innerText = '$6.80';
+        document.getElementById('b2-title').innerText = 'Royal White Roses';
+        document.getElementById('b2-desc').innerText = '25 premium white Ecuadorian roses tied with a silk ribbon.';
+        document.getElementById('b2-price').innerText = '$45';
+        document.getElementById('b2-btn').innerText = 'Select';
 
-        document.getElementById('item4-title').innerText = 'French Macarons';
-        document.getElementById('item4-desc').innerText = 'Assortment of four signature almond meringue macarons.';
-        document.getElementById('item4-price').innerText = '$6.00';
+        document.getElementById('b3-title').innerText = 'Spring Garden Mix';
+        document.getElementById('b3-desc').innerText = 'Vibrant seasonal bouquet of tulips, ranunculus, and wildflowers.';
+        document.getElementById('b3-price').innerText = '$25';
+        document.getElementById('b3-btn').innerText = 'Select';
 
-        document.getElementById('booking-title').innerText = 'Table Reservation';
-        document.getElementById('stumrisSaxeli').placeholder = 'Full Name...';
-        document.getElementById('stumrebisRaodenoba').placeholder = 'Number of Guests...';
-        document.getElementById('booking-btn').innerText = 'Confirm Reservation';
-        document.getElementById('footer-text').innerHTML = '📍 34 Chavchavadze Ave &nbsp;|&nbsp; 📞 +995 555 00 11 22 &nbsp;|&nbsp; 🕒 10:00 – 00:00';
+        document.getElementById('ord-title').innerText = 'Online Order';
+        document.getElementById('ord-sub').innerText = 'Choose your bouquet and calculate the total delivery price';
+        document.getElementById('lbl-select').innerText = 'Select Bouquet:';
+        document.getElementById('opt1').innerText = 'Pink Peonies — $32';
+        document.getElementById('opt2').innerText = 'Royal White Roses — $45';
+        document.getElementById('opt3').innerText = 'Spring Garden Mix — $25';
+        document.getElementById('lbl-address').innerText = 'Delivery Address:';
+        document.getElementById('deliveryAddress').placeholder = 'e.g. 12 Abashidze St, Vake';
+        document.getElementById('lbl-card').innerText = 'Add handwritten greeting card (+$4)';
+        document.getElementById('ord-btn').innerText = 'Complete Order';
+        document.getElementById('footer-info').innerHTML = '🌸 18 Paliashvili St, Vake &nbsp;|&nbsp; 📞 +995 555 22 33 44 &nbsp;|&nbsp; 🕒 09:00 – 22:00';
       } else {
-        document.getElementById('nav-menu').innerText = 'კოლექცია';
-        document.getElementById('nav-booking').innerText = 'რეზერვაცია';
-        document.getElementById('nav-contact').innerText = 'კონტაქტი';
+        document.getElementById('nav-cat').innerText = 'თაიგულები';
+        document.getElementById('nav-ord').innerText = 'შეკვეთა';
+        document.getElementById('nav-con').innerText = 'კონტაქტი';
 
-        document.getElementById('hero-sub').innerText = 'Specialty Coffee & Lounge — ჩანაწერები';
-        document.getElementById('hero-title').innerHTML = 'ხელოვნება <span class="coffee-stain-highlight">ყოველ ფინჯანში</span>';
-        document.getElementById('hero-desc').innerText = 'იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და მყუდრო ატმოსფერო განსაკუთრებული შეხვედრებისთვის.';
-        document.getElementById('hero-btn').innerText = 'მაგიდის რეზერვაცია →';
+        document.getElementById('hero-tag').innerText = '✦ ახალი სეზონური კოლექცია';
+        document.getElementById('hero-title').innerHTML = 'აჩუქეთ ემოცია <span>ცოცხალი ყვავილებით</span>';
+        document.getElementById('hero-desc').innerText = 'საავტორო ფლორისტიკა, იშვიათი ჯიშის პიონები და სწრაფი მიტანის სერვისი მთელი ქალაქის მასშტაბით.';
+        document.getElementById('hero-btn').innerText = 'თაიგულის შეკვეთა';
 
-        document.getElementById('menu-title').innerText = 'რჩეული მენიუ';
-        document.getElementById('item1-title').innerText = 'ეთიოპია ირგაჩეფე';
-        document.getElementById('item1-desc').innerText = 'ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.';
-        document.getElementById('item1-price').innerText = '12.00 ₾';
+        document.getElementById('cat-title').innerText = 'პოპულარული თაიგულები';
+        document.getElementById('cat-sub').innerText = 'თითოეული კომპოზიცია იქმნება ინდივიდუალურად, ახლად მოჭრილი ყვავილებისგან';
 
-        document.getElementById('item2-title').innerText = 'ოქროს ლატე';
-        document.getElementById('item2-desc').innerText = 'ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.';
-        document.getElementById('item2-price').innerText = '14.00 ₾';
+        document.getElementById('b1-title').innerText = 'ვარდისფერი პიონები';
+        document.getElementById('b1-desc').innerText = 'ნაზი სურნელოვანი პიონებისა და ევკალიპტის ჰაეროვანი კომპოზიცია.';
+        document.getElementById('b1-price').innerText = '85 ₾';
+        document.getElementById('b1-btn').innerText = 'არჩევა';
 
-        document.getElementById('item3-title').innerText = 'ტრიუფელის ტარტი';
-        document.getElementById('item3-desc').innerText = 'ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.';
-        document.getElementById('item3-price').innerText = '18.00 ₾';
+        document.getElementById('b2-title').innerText = 'თეთრი სამეფო ვარდები';
+        document.getElementById('b2-desc').innerText = '25 ეკვადორული თეთრი ვარდი აბრეშუმის ლენტით შეკრული.';
+        document.getElementById('b2-price').innerText = '120 ₾';
+        document.getElementById('b2-btn').innerText = 'არჩევა';
 
-        document.getElementById('item4-title').innerText = 'ფრანგული მაკარონი';
-        document.getElementById('item4-desc').innerText = 'ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.';
-        document.getElementById('item4-price').innerText = '16.00 ₾';
+        document.getElementById('b3-title').innerText = 'გაზაფხულის მიქსი';
+        document.getElementById('b3-desc').innerText = 'ტიტების, რანუნკულუსისა და მინდვრის ყვავილების ფერადი თაიგული.';
+        document.getElementById('b3-price').innerText = '65 ₾';
+        document.getElementById('b3-btn').innerText = 'არჩევა';
 
-        document.getElementById('booking-title').innerText = 'პერსონალური რეზერვაცია';
-        document.getElementById('stumrisSaxeli').placeholder = 'სახელი და გვარი...';
-        document.getElementById('stumrebisRaodenoba').placeholder = 'სტუმრების რაოდენობა...';
-        document.getElementById('booking-btn').innerText = 'დაჯავშნის დადასტურება';
-        document.getElementById('footer-text').innerHTML = '📍 ჭავჭავაძის გამზირი №34 &nbsp;|&nbsp; 📞 +995 555 00 11 22 &nbsp;|&nbsp; 🕒 10:00 – 00:00';
+        document.getElementById('ord-title').innerText = 'ონლაინ შეკვეთა';
+        document.getElementById('ord-sub').innerText = 'აირჩიეთ სასურველი თაიგული და გამოთვალეთ სრული ღირებულება';
+        document.getElementById('lbl-select').innerText = 'აირჩიეთ თაიგული:';
+        document.getElementById('opt1').innerText = 'ვარდისფერი პიონები — 85 ₾';
+        document.getElementById('opt2').innerText = 'თეთრი სამეფო ვარდები — 120 ₾';
+        document.getElementById('opt3').innerText = 'გაზაფხულის მიქსი — 65 ₾';
+        document.getElementById('lbl-address').innerText = 'მიტანის მისამართი:';
+        document.getElementById('deliveryAddress').placeholder = 'მაგ: ვაკე, აბაშიძის №12';
+        document.getElementById('lbl-card').innerText = 'მისალოცი ბარათის დამატება (+10 ₾)';
+        document.getElementById('ord-btn').innerText = 'შეკვეთის გაფორმება';
+        document.getElementById('footer-info').innerHTML = '🌸 ვაკე, ფალიაშვილის ქ. №18 &nbsp;|&nbsp; 📞 +995 555 22 33 44 &nbsp;|&nbsp; 🕒 09:00 – 22:00';
       }
     }
 
-    function dajavshne() {
-      let saxeli = document.getElementById("stumrisSaxeli").value;
-      let raodenoba = document.getElementById("stumrebisRaodenoba").value;
-      let dro = document.getElementById("dro").value;
-      let pasuxi = document.getElementById("javshnisPasuxi");
+    function placeFlowerOrder() {
+      let baseGel = parseInt(document.getElementById('bouquetSelect').value);
+      let address = document.getElementById('deliveryAddress').value.trim();
+      let hasCard = document.getElementById('giftCard').checked;
+      let res = document.getElementById('orderResult');
+      res.style.display = 'block';
 
-      if (cafeLang === 'en') {
-        if (saxeli === "" || raodenoba <= 0 || dro === "") {
-          pasuxi.innerText = "✖ Please fill in all required fields.";
-          pasuxi.style.color = "#991b1b";
-        } else {
-          pasuxi.innerText = "✔ Dear " + saxeli + ", your table for " + raodenoba + " guests is reserved at " + dro + ".";
-          pasuxi.style.color = "#1a4d2e";
-        }
+      if (address === "") {
+        res.style.backgroundColor = "#fee2e2";
+        res.style.color = "#991b1b";
+        res.innerText = flowerLang === 'en' 
+          ? "✖ Please enter a delivery address!" 
+          : "✖ გთხოვთ, მიუთითოთ მიტანის მისამართი!";
+        return;
+      }
+
+      if (flowerLang === 'en') {
+        let usdPrice = baseGel === 85 ? 32 : (baseGel === 120 ? 45 : 25);
+        if (hasCard) usdPrice += 4;
+        res.style.backgroundColor = "#e8f0ea";
+        res.style.color = "#2c3e32";
+        res.innerText = "✔ Order confirmed! Total: $" + usdPrice + " (Free delivery to: " + address + ")";
       } else {
-        if (saxeli === "" || raodenoba <= 0 || dro === "") {
-          pasuxi.innerText = "✖ გთხოვთ, შეავსოთ ყველა სავალდებულო ველი.";
-          pasuxi.style.color = "#991b1b";
-        } else {
-          pasuxi.innerText = "✔ პატივცემულო " + saxeli + ", თქვენი მაგიდა (" + raodenoba + " პერსონა) დაჯავშნილია " + dro + " საათზე.";
-          pasuxi.style.color = "#1a4d2e";
-        }
+        let totalGel = hasCard ? baseGel + 10 : baseGel;
+        res.style.backgroundColor = "#e8f0ea";
+        res.style.color = "#2c3e32";
+        res.innerText = "✔ შეკვეთა მიღებულია! სულ: " + totalGel + " ₾ (უფასო მიტანა მისამართზე: " + address + ")";
       }
     }
   </script>
