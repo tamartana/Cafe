@@ -79,22 +79,18 @@
       border-bottom: 2px solid #7a3b1e;
     }
 
-    /* ხმის, ზარისა და ენის ღილაკები */
+    /* კაფეში შემოსვლის / ხმის ღილაკი */
     .sound-btn {
       background-color: #ead9c3;
       border: 1.5px solid #143d24;
       color: #143d24;
-      padding: 4px 12px;
+      padding: 4px 14px;
       font-family: 'BPG Nino Elite Cond', 'Caveat', cursive;
-      font-size: 17px;
+      font-size: 18px;
       cursor: pointer;
       border-radius: 3px;
       box-shadow: 3px 3px 0px #7a3b1e;
       transition: all 0.2s ease;
-    }
-    .sound-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #7a3b1e;
     }
     .sound-btn.playing {
       background-color: #143d24;
@@ -357,16 +353,19 @@
 </head>
 <body>
 
+  <!-- 2 აუდიო ფაილი (მოათავსეთ Cafe-site საქაღალდეში: door.mp3 და coffeeshop.mp3) -->
+  <audio id="audioDoor" src="door.mp3" preload="auto"></audio>
+  <audio id="audioCoffeeShop" src="coffeeshop.mp3" loop preload="auto"></audio>
+
   <header>
     <div class="logo">✎ Aroma Reserve</div>
     <div class="nav-group">
       <nav>
-        <a href="#menu" id="nav-menu" onclick="playPencilClick()">კოლექცია</a>
-        <a href="#booking" id="nav-booking" onclick="playPencilClick()">რეზერვაცია</a>
-        <a href="#contact" id="nav-contact" onclick="playPencilClick()">კონტაქტი</a>
+        <a href="#menu" id="nav-menu">კოლექცია</a>
+        <a href="#booking" id="nav-booking">რეზერვაცია</a>
+        <a href="#contact" id="nav-contact">კონტაქტი</a>
       </nav>
-      <button class="sound-btn" id="bellBtn" onclick="playDoorbell()">🔔 ზარი</button>
-      <button class="sound-btn" id="soundToggle" onclick="toggleCafeAmbience()">🔇 მოხალვა: OFF</button>
+      <button class="sound-btn" id="soundToggle" onclick="toggleCafeSequence()">🔔 კაფეში შემოსვლა (ხმა)</button>
       <div class="lang-switch">
         <button class="lang-btn active" id="btn-ka" onclick="setCafeLang('ka')">KA</button>
         <button class="lang-btn" id="btn-en" onclick="setCafeLang('en')">EN</button>
@@ -435,7 +434,7 @@
       <div class="hand-date" id="hero-sub">Specialty Coffee &amp; Lounge — ჩანაწერები</div>
       <h1 id="hero-title">ხელოვნება <span class="coffee-stain-highlight">ყოველ ფინჯანში</span></h1>
       <p id="hero-desc">იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და მყუდრო ატმოსფერო განსაკუთრებული შეხვედრებისთვის.</p>
-      <a href="#booking" class="btn-notebook" id="hero-btn" onclick="playPencilClick()">მაგიდის რეზერვაცია →</a>
+      <a href="#booking" class="btn-notebook" id="hero-btn">მაგიდის რეზერვაცია →</a>
     </section>
 
     <section id="menu">
@@ -482,190 +481,63 @@
 
   <script>
     let cafeLang = 'ka';
-    let audioCtx = null;
-    let isPlaying = false;
-    let ambienceNodes = [];
-    let crackleInterval = null;
-    let doorEntered = false;
+    let isSoundActive = false;
+    let stepTimer = null;
 
-    function getAudioContext() {
-      if (!audioCtx || audioCtx.state === 'closed') {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
+    const doorSound = document.getElementById('audioDoor');
+    const coffeeShopSound = document.getElementById('audioCoffeeShop');
 
-    /* 1. კარის გაღების წკრიალა ზარის ხმა (Shop Doorbell Chime) */
-    function playDoorbell() {
-      try {
-        const ctx = getAudioContext();
-        const notes = [1318.5, 1661.2, 1975.5]; // წკრიალა E6 - G#6 - B6 ზანზალაკები
-        notes.forEach((freq, index) => {
-          const startTime = ctx.currentTime + index * 0.14;
-          const osc = ctx.createOscillator();
-          const overtone = ctx.createOscillator();
-          const gain = ctx.createGain();
-
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, startTime);
-
-          overtone.type = 'triangle';
-          overtone.frequency.setValueAtTime(freq * 2.01, startTime);
-
-          gain.gain.setValueAtTime(0.001, startTime);
-          gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.6);
-
-          osc.connect(gain);
-          overtone.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(startTime);
-          overtone.start(startTime);
-          osc.stop(startTime + 1.65);
-          overtone.stop(startTime + 1.65);
-        });
-      } catch (e) {}
-    }
-
-    /* 2. ფანქრის მსუბუქი გაფხაჭუნების ხმა */
-    function playPencilClick() {
-      try {
-        const ctx = getAudioContext();
-        const bufferSize = ctx.sampleRate * 0.05;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1800;
-
-        const gain = ctx.createGain();
-        gain.gain.value = 0.12;
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        noise.start();
-      } catch (e) {}
-    }
-
-    /* 3. ყავის მარცვლების მოხალვის ხმა (საროსტეროს ტკაცუნი + თბილი შრიალი) */
-    function triggerBeanCrackle(ctx) {
-      if (!isPlaying) return;
-      // "First Crack" - მოხალვისას ყავის მარცვლის გახსნის ტკაცუნი
-      const duration = 0.025 + Math.random() * 0.03;
-      const bufferSize = Math.floor(ctx.sampleRate * duration);
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.5);
-      }
-
-      const pop = ctx.createBufferSource();
-      pop.buffer = buffer;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = 900 + Math.random() * 1400;
-      filter.Q.value = 2.5;
-
-      const gain = ctx.createGain();
-      gain.gain.value = 0.06 + Math.random() * 0.08;
-
-      pop.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      pop.start();
-
-      // შემდეგი მარცვლის ტკაცუნი შემთხვევითი ინტერვალით (120მწ - 650მწ)
-      crackleInterval = setTimeout(() => triggerBeanCrackle(ctx), 120 + Math.random() * 530);
-    }
-
-    function startRoastingAmbience() {
+    /* თანმიმდევრული სცენარი:
+       1. ჯერ გაისმის კარის გაღების ზარის წკრიალი (door.mp3)
+       2. ზარის დასრულებისთანავე (1.8 წმ-ში) ირთვება კაფეს ცოცხალი გარემო ფონად (coffeeshop.mp3) */
+    function startCafeSequence() {
       const btn = document.getElementById('soundToggle');
-      if (isPlaying) return;
-
-      const ctx = getAudioContext();
-
-      // საროსტერო დოლში მარცვლების მუდმივი, რბილი ტრიალის შრიალი
-      const bufferSize = 2 * ctx.sampleRate;
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      let lastOut = 0.0;
-      for (let i = 0; i < bufferSize; i++) {
-        let white = Math.random() * 2 - 1;
-        output[i] = (lastOut + (0.04 * white)) / 1.04;
-        lastOut = output[i];
-      }
-      const roasterDrum = ctx.createBufferSource();
-      roasterDrum.buffer = noiseBuffer;
-      roasterDrum.loop = true;
-
-      const drumFilter = ctx.createBiquadFilter();
-      drumFilter.type = 'lowpass';
-      drumFilter.frequency.value = 650;
-
-      const drumGain = ctx.createGain();
-      drumGain.gain.value = 0.045;
-
-      roasterDrum.connect(drumFilter);
-      drumFilter.connect(drumGain);
-      drumGain.connect(ctx.destination);
-      roasterDrum.start();
-      ambienceNodes.push(roasterDrum);
-
-      isPlaying = true;
-      triggerBeanCrackle(ctx);
-
+      isSoundActive = true;
       btn.classList.add('playing');
-      btn.innerText = cafeLang === 'en' ? '🔊 Roasting: ON' : '🔊 მოხალვა: ON';
+
+      doorSound.currentTime = 0;
+      doorSound.volume = 0.75;
+      doorSound.play().catch(() => {});
+      btn.innerText = cafeLang === 'en' ? '🔔 Door opening...' : '🔔 კარი გაიღო...';
+
+      stepTimer = setTimeout(() => {
+        if (!isSoundActive) return;
+        coffeeShopSound.currentTime = 0;
+        coffeeShopSound.volume = 0.35; // რბილი, მყუდრო ფონური ხმა
+        coffeeShopSound.play().catch(() => {});
+        btn.innerText = cafeLang === 'en' ? '🔊 Cafe Atmosphere: ON' : '🔊 კაფეს ხმა: ON';
+      }, 1800);
     }
 
-    function toggleCafeAmbience() {
+    function stopCafeSequence() {
       const btn = document.getElementById('soundToggle');
-      if (!isPlaying) {
-        playDoorbell();
-        startRoastingAmbience();
-      } else {
-        isPlaying = false;
-        clearTimeout(crackleInterval);
-        ambienceNodes.forEach(n => { try { n.stop(); } catch(e){} });
-        ambienceNodes = [];
-        btn.classList.remove('playing');
-        btn.innerText = cafeLang === 'en' ? '🔇 Roasting: OFF' : '🔇 მოხალვა: OFF';
-      }
+      isSoundActive = false;
+      clearTimeout(stepTimer);
+
+      doorSound.pause();
+      coffeeShopSound.pause();
+
+      btn.classList.remove('playing');
+      btn.innerText = cafeLang === 'en' ? '🔔 Enter Cafe (Sound)' : '🔔 კაფეში შემოსვლა (ხმა)';
     }
 
-    /* კაფეში შემოსვლისას (პირველივე კლიკზე) გაისმის კარის ზარი და იწყება მოხალვის ხმა */
-    document.addEventListener('click', function onFirstEnter() {
-      if (!doorEntered) {
-        doorEntered = true;
-        playDoorbell();
-        startRoastingAmbience();
+    function toggleCafeSequence() {
+      if (!isSoundActive) {
+        startCafeSequence();
+      } else {
+        stopCafeSequence();
       }
-    }, { once: true });
+    }
 
     function setCafeLang(lang) {
-      playPencilClick();
       cafeLang = lang;
       document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       document.getElementById('javshnisPasuxi').innerText = '';
       const soundBtn = document.getElementById('soundToggle');
-      const bellBtn = document.getElementById('bellBtn');
 
       if (lang === 'en') {
-        bellBtn.innerText = '🔔 Bell';
-        soundBtn.innerText = isPlaying ? '🔊 Roasting: ON' : '🔇 Roasting: OFF';
+        soundBtn.innerText = isSoundActive ? '🔊 Cafe Atmosphere: ON' : '🔔 Enter Cafe (Sound)';
         document.getElementById('nav-menu').innerText = 'Collection';
         document.getElementById('nav-booking').innerText = 'Reservation';
         document.getElementById('nav-contact').innerText = 'Contact';
@@ -692,8 +564,7 @@
         document.getElementById('booking-btn').innerText = 'Confirm Reservation';
         document.getElementById('footer-text').innerHTML = '📍 34 Chavchavadze Ave &nbsp;|&nbsp; 📞 +995 555 00 11 22 &nbsp;|&nbsp; 🕒 10:00 – 00:00';
       } else {
-        bellBtn.innerText = '🔔 ზარი';
-        soundBtn.innerText = isPlaying ? '🔊 მოხალვა: ON' : '🔇 მოხალვა: OFF';
+        soundBtn.innerText = isSoundActive ? '🔊 კაფეს ხმა: ON' : '🔔 კაფეში შემოსვლა (ხმა)';
         document.getElementById('nav-menu').innerText = 'კოლექცია';
         document.getElementById('nav-booking').innerText = 'რეზერვაცია';
         document.getElementById('nav-contact').innerText = 'კონტაქტი';
@@ -723,7 +594,6 @@
     }
 
     function dajavshne() {
-      playPencilClick();
       let saxeli = document.getElementById("stumrisSaxeli").value;
       let raodenoba = document.getElementById("stumrebisRaodenoba").value;
       let dro = document.getElementById("dro").value;
