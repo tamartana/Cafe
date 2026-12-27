@@ -503,7 +503,7 @@
       stepTimer = setTimeout(() => {
         if (!isSoundActive) return;
         coffeeShopSound.currentTime = 0;
-        coffeeShopSound.volume = 0.12; // რბილი, მყუდრო ფონური ხმა
+        coffeeShopSound.volume = 0.10; // რბილი, მყუდრო ფონური ხმა
         coffeeShopSound.play().catch(() => {});
         btn.innerText = cafeLang === 'en' ? '🔊 Cafe Atmosphere: ON' : '🔊 კაფეს ხმა: ON';
       }, 1800);
