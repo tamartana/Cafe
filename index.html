@@ -496,14 +496,14 @@
       btn.classList.add('playing');
 
       doorSound.currentTime = 0;
-      doorSound.volume = 0.75;
+      doorSound.volume = 0.25;
       doorSound.play().catch(() => {});
       btn.innerText = cafeLang === 'en' ? '🔔 Door opening...' : '🔔 კარი გაიღო...';
 
       stepTimer = setTimeout(() => {
         if (!isSoundActive) return;
         coffeeShopSound.currentTime = 0;
-        coffeeShopSound.volume = 0.35; // რბილი, მყუდრო ფონური ხმა
+        coffeeShopSound.volume = 0.12; // რბილი, მყუდრო ფონური ხმა
         coffeeShopSound.play().catch(() => {});
         btn.innerText = cafeLang === 'en' ? '🔊 Cafe Atmosphere: ON' : '🔊 კაფეს ხმა: ON';
       }, 1800);
