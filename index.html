@@ -20,7 +20,7 @@
     body {
       background-color: #21130b;
       background-image: 
-        radial-gradient(circle at 50% 20%, rgba(56, 33, 19, 0.78) 0%, rgba(18, 10, 5, 0.98) 100%),
+        radial-gradient(circle at 50% 15%, rgba(56, 33, 19, 0.78) 0%, rgba(16, 9, 4, 0.98) 100%),
         url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.7' stroke-opacity='0.07'%3E%3Cpath d='M40 0 C50 20, 60 30, 80 40 C60 50, 50 60, 40 80 C30 60, 20 50, 0 40 C20 30, 30 20, 40 0 Z'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Cpath d='M40 16 C44 24, 36 24, 40 32 M40 48 C44 56, 36 56, 40 64 M16 40 C24 44, 24 36, 32 40 M48 40 C56 44, 56 36, 64 40'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
       color: #f4ece1;
@@ -34,7 +34,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 8%;
+      padding: 18px 6%;
       background-color: rgba(24, 13, 7, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(212, 175, 55, 0.28);
@@ -43,44 +43,43 @@
       z-index: 100;
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
     .logo {
       font-family: 'Playfair Display', serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 600;
       letter-spacing: 1.5px;
       color: #d4af37;
       text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .logo-ornament {
       color: #d4af37;
-      font-size: 22px;
+      font-size: 20px;
       opacity: 0.85;
     }
     .logo span.sub {
       font-family: 'Caveat', cursive;
       text-transform: none;
-      font-size: 24px;
+      font-size: 22px;
       color: #c5a059;
-      margin-left: 2px;
     }
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     nav a {
       font-family: 'BPG Nino Elite Cond', serif;
       color: #e5d7c3;
       text-decoration: none;
-      margin-left: 24px;
-      font-size: 18px;
-      letter-spacing: 1px;
+      margin-left: 18px;
+      font-size: 17px;
+      letter-spacing: 0.8px;
       position: relative;
       padding-bottom: 4px;
       transition: color 0.3s ease;
@@ -102,15 +101,20 @@
       width: 100%;
     }
 
-    /* ხმისა და ენის ღილაკები */
-    .sound-btn {
+    /* ღილაკები ზედა პანელზე */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sound-btn, .cart-btn {
       background: rgba(212, 175, 55, 0.06);
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: #d4af37;
-      padding: 6px 16px;
+      padding: 6px 14px;
       font-family: 'BPG Nino Elite Cond', serif;
       font-size: 15px;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       cursor: pointer;
       border-radius: 20px;
       transition: all 0.3s ease;
@@ -118,15 +122,22 @@
       align-items: center;
       gap: 6px;
     }
-    .sound-btn:hover {
-      background: rgba(212, 175, 55, 0.14);
+    .sound-btn:hover, .cart-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
       border-color: #d4af37;
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
     }
     .sound-btn.playing {
       background: #d4af37;
       color: #1a0f09;
-      border-color: #d4af37;
+    }
+    .cart-badge {
+      background: #d4af37;
+      color: #1a0f09;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 12px;
     }
     .lang-switch {
       display: flex;
@@ -138,8 +149,8 @@
       background: transparent;
       border: none;
       color: #c5a059;
-      padding: 5px 12px;
-      font-size: 14px;
+      padding: 5px 11px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -153,17 +164,17 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 8%;
+      padding: 0 6%;
       position: relative;
     }
 
-    /* დეკორატიული ჩუქურთმოვანი გამყოფი სექციებს შორის */
+    /* დეკორატიული ჩუქურთმოვანი გამყოფი */
     .ornament-divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 10px 0;
-      opacity: 0.75;
+      margin: 8px 0;
+      opacity: 0.78;
     }
     .ornament-divider svg {
       width: 340px;
@@ -171,16 +182,33 @@
       height: 36px;
     }
 
+    /* კუთხის ფილიგრანული ჩუქურთმები */
+    .corner-filigree {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      opacity: 0.65;
+      transition: opacity 0.3s ease;
+    }
+    .luxury-box:hover .corner-filigree {
+      opacity: 1;
+    }
+    .cf-tl { top: 6px; left: 6px; }
+    .cf-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .cf-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .cf-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
     /* მთავარი სექცია */
     .hero {
-      padding: 90px 0 70px;
+      padding: 85px 0 65px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 40px;
     }
     .hero-content {
-      max-width: 610px;
+      max-width: 600px;
     }
     .hero-tag {
       font-family: 'Playfair Display', serif;
@@ -192,7 +220,7 @@
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 52px;
+      font-size: 50px;
       line-height: 1.16;
       color: #f4ece1;
       margin-bottom: 22px;
@@ -205,32 +233,53 @@
     .hero p {
       font-size: 17px;
       color: #c5b8a5;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       line-height: 1.8;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
     }
     .btn-luxury {
       display: inline-block;
       background-color: #d4af37;
       color: #1a0f09;
       font-family: 'BPG Nino Elite Cond', serif;
-      font-size: 19px;
+      font-size: 18px;
       letter-spacing: 1px;
       font-weight: 600;
-      padding: 12px 34px;
+      padding: 12px 30px;
       text-decoration: none;
       border-radius: 2px;
       transition: all 0.3s ease;
       border: 1px solid #d4af37;
+      cursor: pointer;
     }
     .btn-luxury:hover {
       background-color: transparent;
       color: #d4af37;
       box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
     }
-
-    /* ოქროსფერი გრავირებული ჩუქურთმოვანი ილუსტრაცია */
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: #d4af37;
+      font-family: 'BPG Nino Elite Cond', serif;
+      font-size: 18px;
+      letter-spacing: 1px;
+      padding: 12px 28px;
+      text-decoration: none;
+      border-radius: 2px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: #d4af37;
+      background-color: rgba(212, 175, 55, 0.08);
+    }
     .hero-illustration {
-      width: 450px;
+      width: 440px;
       filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.12));
     }
 
@@ -240,7 +289,7 @@
     }
     .section-header {
       text-align: center;
-      margin-bottom: 50px;
+      margin-bottom: 46px;
     }
     .section-subtitle {
       font-family: 'Playfair Display', serif;
@@ -252,21 +301,20 @@
     }
     .section-title {
       font-family: 'Playfair Display', serif;
-      font-size: 38px;
+      font-size: 36px;
       color: #f4ece1;
       font-weight: 500;
       position: relative;
       display: inline-block;
-      padding: 0 28px 14px;
+      padding: 0 28px 12px;
     }
-    /* ჩუქურთმოვანი ფრთები სათაურის გვერდებზე */
     .section-title::before,
     .section-title::after {
       content: '❧';
       position: absolute;
       top: 4px;
       color: #d4af37;
-      font-size: 22px;
+      font-size: 20px;
       opacity: 0.85;
     }
     .section-title::before {
@@ -277,64 +325,169 @@
       right: 0;
     }
 
-    /* კუთხის ჩუქურთმები ბარათებისთვის */
-    .corner-filigree {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      pointer-events: none;
-      opacity: 0.65;
-      transition: opacity 0.3s ease;
+    /* ჩვენი ისტორია (Story) */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
     }
-    .menu-card:hover .corner-filigree,
-    .booking-box:hover .corner-filigree {
-      opacity: 1;
+    .story-box {
+      background: rgba(34, 20, 12, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 40px 36px;
+      position: relative;
     }
-    .cf-tl { top: 6px; left: 6px; }
-    .cf-tr { top: 6px; right: 6px; transform: scaleX(-1); }
-    .cf-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-    .cf-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+    .story-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 21px;
+      color: #d4af37;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .story-text {
+      color: #cfc2b0;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .pillar-item {
+      background: rgba(29, 17, 10, 0.78);
+      border-left: 2px solid #d4af37;
+      padding: 18px 22px;
+    }
+    .pillar-item h4 {
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .pillar-item p {
+      color: #bfae98;
+      font-size: 14px;
+    }
+
+    /* ბარისტას გემოს გიდი (Sommelier Quiz) */
+    .sommelier-card {
+      background: rgba(31, 18, 11, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 42px 36px;
+      text-align: center;
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .mood-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 24px 0 28px;
+    }
+    .mood-btn {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f4ece1;
+      padding: 10px 20px;
+      font-family: 'Noto Serif Georgian', serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .mood-btn:hover, .mood-btn.active {
+      background: #d4af37;
+      color: #1a0f09;
+      border-color: #d4af37;
+      font-weight: 600;
+    }
+    .sommelier-result {
+      background: rgba(18, 10, 6, 0.65);
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      padding: 24px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .sommelier-result.visible {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* მენიუს ფილტრები */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 38px;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #c5b8a5;
+      padding: 8px 22px;
+      font-family: 'BPG Nino Elite Cond', serif;
+      font-size: 17px;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #d4af37;
+      color: #1a0f09;
+      border-color: #d4af37;
+      font-weight: 600;
+    }
 
     /* მენიუს ბარათები */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 30px;
+      gap: 28px;
     }
     .menu-card {
-      background: rgba(34, 20, 12, 0.72);
+      background: rgba(34, 20, 12, 0.74);
       border: 1px solid rgba(212, 175, 55, 0.25);
-      padding: 38px 28px 30px;
-      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      padding: 36px 26px 26px;
+      transition: all 0.35s ease;
       position: relative;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .menu-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(212, 175, 55, 0.6);
-      background: rgba(46, 28, 17, 0.88);
+      border-color: rgba(212, 175, 55, 0.65);
+      background: rgba(46, 28, 17, 0.9);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .card-meta {
       font-family: 'Playfair Display', serif;
-      font-size: 13px;
+      font-size: 12px;
       color: #d4af37;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .menu-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 22px;
+      font-size: 21px;
       color: #f4ece1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 500;
     }
     .menu-card p {
       font-size: 14px;
       color: #bfae98;
-      margin-bottom: 24px;
-      line-height: 1.65;
+      margin-bottom: 22px;
+      line-height: 1.6;
     }
     .card-footer {
       display: flex;
@@ -345,9 +498,53 @@
     }
     .price {
       font-family: 'Playfair Display', serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 600;
       color: #d4af37;
+    }
+    .add-order-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #d4af37;
+      padding: 6px 14px;
+      font-family: 'BPG Nino Elite Cond', serif;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .add-order-btn:hover {
+      background: #d4af37;
+      color: #1a0f09;
+    }
+
+    /* სტუმრების შეფასებები */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .review-card {
+      background: rgba(31, 18, 11, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 34px 28px;
+      position: relative;
+    }
+    .review-stars {
+      color: #d4af37;
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    .review-text {
+      font-style: italic;
+      color: #dfd3c3;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .review-author {
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+      font-size: 15px;
     }
 
     /* რეზერვაციის ფორმა */
@@ -361,19 +558,12 @@
       max-width: 580px;
       background: rgba(29, 17, 10, 0.82);
       border: 1px solid rgba(212, 175, 55, 0.32);
-      padding: 48px 44px;
+      padding: 46px 42px;
       box-shadow: 0 15px 45px rgba(0, 0, 0, 0.55);
       position: relative;
     }
-    .booking-box::after {
-      content: '';
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.14);
-      pointer-events: none;
-    }
     .form-group {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .form-group label {
       display: block;
@@ -392,12 +582,9 @@
       font-size: 15px;
       font-family: 'Noto Serif Georgian', serif;
       outline: none;
-      transition: all 0.3s ease;
     }
     .booking-box input:focus {
       border-color: #d4af37;
-      background: rgba(16, 9, 5, 0.9);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.18);
     }
     .booking-box button {
       width: 100%;
@@ -414,12 +601,116 @@
     }
     .booking-box button:hover {
       background-color: #f0c950;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
     }
     #javshnisPasuxi {
-      margin-top: 20px;
+      margin-top: 18px;
       font-size: 14px;
       text-align: center;
+    }
+
+    /* შეკვეთის კალათის გვერდითა პანელი (Pre-Order Drawer) */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 2, 0.75);
+      z-index: 200;
+      display: none;
+    }
+    .cart-overlay.open {
+      display: block;
+    }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      max-width: 92vw;
+      height: 100vh;
+      background: #1c1009;
+      border-left: 1px solid rgba(212, 175, 55, 0.35);
+      z-index: 210;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s ease;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.7);
+    }
+    .cart-drawer.open {
+      right: 0;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 14px;
+    }
+    .cart-header h3 {
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+      font-size: 22px;
+    }
+    .close-cart {
+      background: transparent;
+      border: none;
+      color: #d4af37;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .cart-item-title {
+      font-size: 15px;
+      color: #f4ece1;
+    }
+    .cart-item-sub {
+      font-size: 13px;
+      color: #d4af37;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #d4af37;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+    .cart-footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      padding-top: 16px;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #d4af37;
+      margin-bottom: 14px;
+    }
+    .cart-footer input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: rgba(12, 6, 3, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #f4ece1;
+      font-family: 'Noto Serif Georgian', serif;
     }
 
     footer {
@@ -437,6 +728,7 @@
     @media (max-width: 900px) {
       .hero { flex-direction: column; text-align: center; padding: 60px 0; }
       .hero-illustration { width: 320px; }
+      .story-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -453,65 +745,64 @@
     </div>
     <div class="nav-group">
       <nav>
+        <a href="#story" id="nav-story">ისტორია</a>
+        <a href="#sommelier" id="nav-sommelier">გემოს გიდი</a>
         <a href="#menu" id="nav-menu">კოლექცია</a>
         <a href="#booking" id="nav-booking">რეზერვაცია</a>
-        <a href="#contact" id="nav-contact">კონტაქტი</a>
       </nav>
-      <button class="sound-btn" id="soundToggle" onclick="toggleCafeSequence()">
-        <span>🔔</span> <span id="soundText">შემოსვლა (ხმა)</span>
-      </button>
-      <div class="lang-switch">
-        <button class="lang-btn active" id="btn-ka" onclick="setCafeLang('ka')">KA</button>
-        <button class="lang-btn" id="btn-en" onclick="setCafeLang('en')">EN</button>
+      <div class="header-actions">
+        <button class="sound-btn" id="soundToggle" onclick="toggleCafeSequence()">
+          <span>🔔</span> <span id="soundText">შემოსვლა (ხმა)</span>
+        </button>
+        <button class="cart-btn" onclick="toggleCart(true)">
+          <span>🛍️</span> <span id="cartBtnLabel">შეკვეთა</span> <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btn-ka" onclick="setCafeLang('ka')">KA</button>
+          <button class="lang-btn" id="btn-en" onclick="setCafeLang('en')">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <div class="container">
+    <!-- მთავარი სექცია -->
     <section class="hero">
       <div class="hero-content">
         <div class="hero-tag" id="hero-sub">Rare Coffee Origins &amp; Private Lounge</div>
         <h1 id="hero-title">ყავა, როგორც <span>ხელოვნების ნიმუში</span></h1>
         <p id="hero-desc">იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და დახვეწილი ატმოსფერო განსაკუთრებული შეხვედრებისთვის.</p>
-        <a href="#booking" class="btn-luxury" id="hero-btn">მაგიდის რეზერვაცია</a>
+        <div class="hero-buttons">
+          <a href="#booking" class="btn-luxury" id="hero-btn">მაგიდის რეზერვაცია</a>
+          <a href="#menu" class="btn-outline" id="hero-btn-menu">კოლექციის ნახვა</a>
+        </div>
       </div>
 
       <!-- ოქროსფერი ფილიგრანული ჩუქურთმებით მორთული გრავიურა -->
       <svg class="hero-illustration" viewBox="0 0 420 380" fill="none" stroke="#d4af37" stroke-width="1.2">
-        <!-- გარე ჩარჩო -->
         <rect x="25" y="20" width="370" height="340" stroke="rgba(212, 175, 55, 0.25)"/>
         <rect x="33" y="28" width="354" height="324" stroke="rgba(212, 175, 55, 0.4)"/>
-        
-        <!-- ოთხივე კუთხის ხვეული ჩუქურთმები -->
         <path d="M33 78 C33 48, 48 33, 83 33 M33 58 C48 58, 58 48, 58 28 M45 45 C52 38, 62 42, 56 52 C50 60, 40 52, 45 45 Z" stroke-width="1.4"/>
         <path d="M387 78 C387 48, 372 33, 337 33 M387 58 C372 58, 362 48, 362 28 M375 45 C368 38, 358 42, 364 52 C370 60, 380 52, 375 45 Z" stroke-width="1.4"/>
         <path d="M33 302 C33 332, 48 347, 83 347 M33 322 C48 322, 58 332, 58 352 M45 335 C52 342, 62 338, 56 328 C50 320, 40 328, 45 335 Z" stroke-width="1.4"/>
         <path d="M387 302 C387 332, 372 347, 337 347 M387 322 C372 322, 362 332, 362 352 M375 335 C368 342, 358 338, 364 328 C370 320, 380 328, 375 335 Z" stroke-width="1.4"/>
-
-        <!-- ზედა და ქვედა ცენტრალური გვირგვინის ორნამენტები -->
         <path d="M165 28 C185 14, 200 22, 210 12 C220 22, 235 14, 255 28" stroke-width="1.4"/>
         <circle cx="210" cy="28" r="3.5" fill="#d4af37"/>
         <path d="M165 352 C185 366, 200 358, 210 368 C220 358, 235 366, 255 352" stroke-width="1.4"/>
         <circle cx="210" cy="352" r="3.5" fill="#d4af37"/>
-
-        <!-- ცენტრალური ყავის ფინჯანი ჩუქურთმოვანი ორთქლით -->
         <path d="M130 225 C130 285, 290 285, 290 225 Z" stroke-width="1.8"/>
         <ellipse cx="210" cy="225" rx="80" ry="12"/>
         <path d="M290 235 C322 235, 322 262, 290 262" stroke-width="1.6"/>
         <path d="M292 241 C312 241, 312 256, 292 256" stroke-width="1"/>
-        <!-- ფინჯანზე არსებული ორნამენტული ზოლი -->
         <path d="M142 245 Q176 258, 210 245 T278 245" stroke="rgba(212, 175, 55, 0.65)" stroke-width="1"/>
         <ellipse cx="210" cy="290" rx="115" ry="14"/>
         <path d="M85 290 C85 310, 335 310, 335 290"/>
-
-        <!-- ხვეული ორთქლის ხაზები -->
         <path d="M175 195 C165 172, 190 155, 180 128 C175 115, 188 105, 185 95" stroke-dasharray="3 3"/>
         <path d="M210 190 C200 162, 225 142, 215 112 C210 98, 222 88, 218 78" stroke-width="1.4"/>
         <path d="M245 195 C235 172, 260 155, 250 128 C245 115, 258 105, 255 95" stroke-dasharray="3 3"/>
       </svg>
     </section>
 
-    <!-- დეკორატიული ჩუქურთმოვანი გამყოფი -->
     <div class="ornament-divider">
       <svg viewBox="0 0 360 40" fill="none" stroke="#d4af37" stroke-width="1.2">
         <line x1="10" y1="20" x2="135" y2="20" stroke-opacity="0.4"/>
@@ -523,67 +814,41 @@
       </svg>
     </div>
 
-    <section id="menu">
+    <!-- 1. ჩვენი ისტორია -->
+    <section id="story">
       <div class="section-header">
-        <div class="section-subtitle" id="menu-sub">Signature Selection</div>
-        <h2 class="section-title" id="menu-title">რჩეული კოლექცია</h2>
+        <div class="section-subtitle" id="story-sub">Our Heritage &amp; Craft</div>
+        <h2 class="section-title" id="story-title">ჩვენი ფილოსოფია</h2>
       </div>
-      <div class="menu-grid">
-        <div class="menu-card">
-          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <div class="card-meta">Single Origin</div>
-          <h3 id="item1-title">ეთიოპია ირგაჩეფე</h3>
-          <p id="item1-desc">ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.</p>
-          <div class="card-footer">
-            <span class="price" id="item1-price">12.00 ₾</span>
-          </div>
+      <div class="story-grid">
+        <div class="story-box luxury-box">
+          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+          <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+          <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+
+          <p class="story-quote" id="story-quote">„ყოველი ფინჯანი ყავა არის პატარა მოგზაურობა — მარცვლის მოკრეფიდან ბოლო არომატულ წვეთამდე.“</p>
+          <p class="story-text" id="story-p1">Aroma Reserve შეიქმნა მათთვის, ვინც აფასებს სიმშვიდეს, ხარისხსა და ავთენტურ გემოებს. ჩვენ ვთანამშრომლობთ ეთიოპიის, კოლუმბიისა და პანამის მცირე საოჯახო პლანტაციებთან, სადაც თითოეული მარცვალი ხელით ირჩევა.</p>
+          <p class="story-text" id="story-p2" style="margin-bottom:0;">ჩვენს სახელოსნოში მარცვლები მცირე პარტიებად იხალება, რათა შეინარჩუნოს ბუნებრივი ყვავილოვანი, შოკოლადისა და კარამელის ნოტები.</p>
         </div>
 
-        <div class="menu-card">
-          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <div class="card-meta">Espresso Craft</div>
-          <h3 id="item2-title">ოქროს ლატე</h3>
-          <p id="item2-desc">ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.</p>
-          <div class="card-footer">
-            <span class="price" id="item2-price">14.00 ₾</span>
+        <div class="pillars-list">
+          <div class="pillar-item">
+            <h4 id="pil1-t">✦ 100% Specialty არაბიკა</h4>
+            <p id="pil1-d">მხოლოდ უმაღლესი შეფასების (88+ ქულა) მქონე სეზონური მოსავალი.</p>
           </div>
-        </div>
-
-        <div class="menu-card">
-          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <div class="card-meta">Patisserie</div>
-          <h3 id="item3-title">ტრიუფელის ტარტი</h3>
-          <p id="item3-desc">ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.</p>
-          <div class="card-footer">
-            <span class="price" id="item3-price">18.00 ₾</span>
+          <div class="pillar-item">
+            <h4 id="pil2-t">✦ საავტორო მოხალვა</h4>
+            <p id="pil2-d">ყოველკვირეული მოხალვა ადგილზე, სიახლისა და არომატის სრული სიმდიდრისთვის.</p>
           </div>
-        </div>
-
-        <div class="menu-card">
-          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2 M8 8 C13 5, 16 11, 11 14 C7 16, 5 11, 8 8 Z"/></svg>
-          <div class="card-meta">Confiserie</div>
-          <h3 id="item4-title">ფრანგული მაკარონი</h3>
-          <p id="item4-desc">ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.</p>
-          <div class="card-footer">
-            <span class="price" id="item4-price">16.00 ₾</span>
+          <div class="pillar-item">
+            <h4 id="pil3-t">✦ ფრანგული საკონდიტრო ხელოვნება</h4>
+            <p id="pil3-d">დესერტები მზადდება ნატურალური ინგრედიენტებით, სპეციალურად ყავის გემოებთან შესახამებლად.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- დეკორატიული ჩუქურთმოვანი გამყოფი -->
     <div class="ornament-divider">
       <svg viewBox="0 0 360 40" fill="none" stroke="#d4af37" stroke-width="1.2">
         <line x1="10" y1="20" x2="135" y2="20" stroke-opacity="0.4"/>
@@ -595,13 +860,120 @@
       </svg>
     </div>
 
+    <!-- 2. ბარისტას გემოს გიდი (ინტერაქციული შერჩევა) -->
+    <section id="sommelier">
+      <div class="section-header">
+        <div class="section-subtitle" id="som-sub">Personal Coffee Sommelier</div>
+        <h2 class="section-title" id="som-title">შეარჩიეთ თქვენი გემო</h2>
+      </div>
+      <div class="sommelier-card luxury-box">
+        <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+        <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+        <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+        <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+
+        <p id="som-prompt" style="color: #d4af37; font-size: 17px;">როგორი არომატისკენ მიგიწევთ გული დღეს?</p>
+        <div class="mood-buttons">
+          <button class="mood-btn" onclick="recommendCoffee('floral', this)" id="mood-floral">🌸 ნაზი და ყვავილოვანი</button>
+          <button class="mood-btn" onclick="recommendCoffee('bold', this)" id="mood-bold">🍫 ღრმა და შოკოლადის</button>
+          <button class="mood-btn" onclick="recommendCoffee('creamy', this)" id="mood-creamy">✨ კრემოვანი და ვანილის</button>
+          <button class="mood-btn" onclick="recommendCoffee('fresh', this)" id="mood-fresh">🌿 მსუბუქი და გამაგრილებელი</button>
+        </div>
+        <div class="sommelier-result" id="somResult"></div>
+      </div>
+    </section>
+
+    <div class="ornament-divider">
+      <svg viewBox="0 0 360 40" fill="none" stroke="#d4af37" stroke-width="1.2">
+        <line x1="10" y1="20" x2="135" y2="20" stroke-opacity="0.4"/>
+        <line x1="225" y1="20" x2="350" y2="20" stroke-opacity="0.4"/>
+        <path d="M135 20 C145 8, 160 8, 168 20 C160 32, 145 32, 135 20 Z"/>
+        <path d="M225 20 C215 8, 200 8, 192 20 C200 32, 215 32, 225 20 Z"/>
+        <path d="M180 6 L192 20 L180 34 L168 20 Z" fill="rgba(212, 175, 55, 0.15)"/>
+        <circle cx="180" cy="20" r="2.5" fill="#d4af37"/>
+      </svg>
+    </div>
+
+    <!-- 3. ფილტრირებადი მენიუ -->
+    <section id="menu">
+      <div class="section-header">
+        <div class="section-subtitle" id="menu-sub">Signature Selection</div>
+        <h2 class="section-title" id="menu-title">რჩეული კოლექცია</h2>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterMenu('all', this)" id="flt-all">ყველა</button>
+        <button class="filter-btn" onclick="filterMenu('coffee', this)" id="flt-coffee">ყავა</button>
+        <button class="filter-btn" onclick="filterMenu('dessert', this)" id="flt-dessert">დესერტები</button>
+        <button class="filter-btn" onclick="filterMenu('tea', this)" id="flt-tea">ჩაი და ცივი</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- ივსება დინამიურად JavaScript-ით, რათა ორენოვნება, ფილტრი და კალათა იდეალურად მუშაობდეს -->
+      </div>
+    </section>
+
+    <div class="ornament-divider">
+      <svg viewBox="0 0 360 40" fill="none" stroke="#d4af37" stroke-width="1.2">
+        <line x1="10" y1="20" x2="135" y2="20" stroke-opacity="0.4"/>
+        <line x1="225" y1="20" x2="350" y2="20" stroke-opacity="0.4"/>
+        <path d="M135 20 C145 8, 160 8, 168 20 C160 32, 145 32, 135 20 Z"/>
+        <path d="M225 20 C215 8, 200 8, 192 20 C200 32, 215 32, 225 20 Z"/>
+        <path d="M180 6 L192 20 L180 34 L168 20 Z" fill="rgba(212, 175, 55, 0.15)"/>
+        <circle cx="180" cy="20" r="2.5" fill="#d4af37"/>
+      </svg>
+    </div>
+
+    <!-- 4. სტუმრების შთაბეჭდილებები -->
+    <section id="reviews">
+      <div class="section-header">
+        <div class="section-subtitle" id="rev-sub">Guest Impressions</div>
+        <h2 class="section-title" id="rev-title">სტუმრების შთაბეჭდილებები</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card luxury-box">
+          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2"/></svg>
+          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2"/></svg>
+          <div class="review-stars">✦ ✦ ✦ ✦ ✦</div>
+          <p class="review-text" id="rev1-text">„ქალაქში საუკეთესო ეთიოპია ირგაჩეფე და საოცრად მშვიდი ატმოსფერო საქმიანი შეხვედრებისთვის.“</p>
+          <div class="review-author" id="rev1-author">— ნინო კალანდაძე</div>
+        </div>
+        <div class="review-card luxury-box">
+          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2"/></svg>
+          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2"/></svg>
+          <div class="review-stars">✦ ✦ ✦ ✦ ✦</div>
+          <p class="review-text" id="rev2-text">„ტრიუფელის ტარტი და ოქროს ლატე ნამდვილი ხელოვნების ნიმუშია. ყოველი დეტალი სითბოთი და გემოვნებითაა შექმნილი.“</p>
+          <div class="review-author" id="rev2-author">— გიორგი ბერიძე</div>
+        </div>
+        <div class="review-card luxury-box">
+          <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2"/></svg>
+          <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2"/></svg>
+          <div class="review-stars">✦ ✦ ✦ ✦ ✦</div>
+          <p class="review-text" id="rev3-text">„წინასწარი შეკვეთის ფუნქცია ძალიან მოსახერხებელია — დილით შესვლისთანავე ახლად მოდუღებული ყავა მხვდება.“</p>
+          <div class="review-author" id="rev3-author">— ელენე ჭავჭავაძე</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider">
+      <svg viewBox="0 0 360 40" fill="none" stroke="#d4af37" stroke-width="1.2">
+        <line x1="10" y1="20" x2="135" y2="20" stroke-opacity="0.4"/>
+        <line x1="225" y1="20" x2="350" y2="20" stroke-opacity="0.4"/>
+        <path d="M135 20 C145 8, 160 8, 168 20 C160 32, 145 32, 135 20 Z"/>
+        <path d="M225 20 C215 8, 200 8, 192 20 C200 32, 215 32, 225 20 Z"/>
+        <path d="M180 6 L192 20 L180 34 L168 20 Z" fill="rgba(212, 175, 55, 0.15)"/>
+        <circle cx="180" cy="20" r="2.5" fill="#d4af37"/>
+      </svg>
+    </div>
+
+    <!-- 5. მაგიდის რეზერვაცია -->
     <section id="booking">
       <div class="section-header">
         <div class="section-subtitle" id="booking-sub">Private Reservation</div>
         <h2 class="section-title" id="booking-title">მაგიდის დაჯავშნა</h2>
       </div>
       <div class="booking-wrapper">
-        <div class="booking-box">
+        <div class="booking-box luxury-box">
           <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.3"><path d="M2 34 C2 12, 12 2, 34 2 M2 20 C12 20, 20 12, 20 2 M9 9 C14 6, 17 12, 12 15 C8 17, 6 12, 9 9 Z"/></svg>
           <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.3"><path d="M2 34 C2 12, 12 2, 34 2 M2 20 C12 20, 20 12, 20 2 M9 9 C14 6, 17 12, 12 15 C8 17, 6 12, 9 9 Z"/></svg>
           <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.3"><path d="M2 34 C2 12, 12 2, 34 2 M2 20 C12 20, 20 12, 20 2 M9 9 C14 6, 17 12, 12 15 C8 17, 6 12, 9 9 Z"/></svg>
@@ -626,6 +998,28 @@
     </section>
   </div>
 
+  <!-- შეკვეთის კალათა (Pre-Order Drawer) -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div>
+      <div class="cart-header">
+        <h3 id="cart-title">წინასწარი შეკვეთა</h3>
+        <button class="close-cart" onclick="toggleCart(false)">×</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span id="cart-total-lbl">სულ:</span>
+        <span id="cartTotalVal">0.00 ₾</span>
+      </div>
+      <input type="text" id="orderGuestName" placeholder="თქვენი სახელი...">
+      <input type="time" id="orderPickupTime">
+      <button class="btn-luxury" style="width:100%;" onclick="submitPreOrder()" id="confirmOrderBtn">შეკვეთის გაფორმება</button>
+      <div id="orderConfirmMsg" style="margin-top:10px; font-size:13px; color:#d4af37; text-align:center;"></div>
+    </div>
+  </div>
+
   <footer id="contact">
     <p id="footer-text">📍 ჭავჭავაძის გამზირი №34 &nbsp;•&nbsp; 📞 +995 555 00 11 22 &nbsp;•&nbsp; 🕒 10:00 – 00:00</p>
     <p style="margin-top: 12px; font-size: 12px; color: rgba(197, 184, 165, 0.5);">❦ &nbsp; © Aroma Reserve — <span>Specialty Coffee &amp; Lounge</span> &nbsp; ❦</p>
@@ -633,9 +1027,215 @@
 
   <script>
     let cafeLang = 'ka';
+    let activeCategory = 'all';
+    let activeMood = null;
+    let cart = [];
+
+    // მენიუს სრული კოლექცია (8 პოზიცია)
+    const menuData = [
+      {
+        id: 1, category: 'coffee', meta: 'Single Origin',
+        kaTitle: 'ეთიოპია ირგაჩეფე', enTitle: 'Ethiopia Yirgacheffe',
+        kaDesc: 'ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.',
+        enDesc: 'Hand-poured filter coffee with delicate notes of jasmine and bergamot.',
+        gel: 12.00, usd: 4.50
+      },
+      {
+        id: 2, category: 'coffee', meta: 'Espresso Craft',
+        kaTitle: 'ოქროს ლატე', enTitle: 'Golden Latte',
+        kaDesc: 'ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.',
+        enDesc: 'Double espresso infused with Madagascar vanilla and velvety micro-foam.',
+        gel: 14.00, usd: 5.20
+      },
+      {
+        id: 3, category: 'coffee', meta: 'Reserve Roast',
+        kaTitle: 'კოლუმბია სუპრემო ესპრესო', enTitle: 'Colombia Supremo Espresso',
+        kaDesc: 'მდიდარი, ხავერდოვანი ესპრესო შავი შოკოლადისა და მოხალული თხილის ტონებით.',
+        enDesc: 'Rich velvety espresso with deep notes of dark chocolate and toasted hazelnut.',
+        gel: 10.00, usd: 3.80
+      },
+      {
+        id: 4, category: 'dessert', meta: 'Patisserie',
+        kaTitle: 'ტრიუფელის ტარტი', enTitle: 'Truffle Tart',
+        kaDesc: 'ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.',
+        enDesc: 'Rich Belgian dark chocolate ganache finished with edible gold leaf.',
+        gel: 18.00, usd: 6.80
+      },
+      {
+        id: 5, category: 'dessert', meta: 'Confiserie',
+        kaTitle: 'ფრანგული მაკარონი', enTitle: 'French Macarons',
+        kaDesc: 'ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.',
+        enDesc: 'Assortment of four signature almond meringue macarons.',
+        gel: 16.00, usd: 6.00
+      },
+      {
+        id: 6, category: 'dessert', meta: 'Signature Cake',
+        kaTitle: 'ფისტისა და ჟოლოს მილფეი', enTitle: 'Pistachio & Raspberry Mille-Feuille',
+        kaDesc: 'ხრაშუნა ფენოვანი ცომი სიცილიური ფისტის კრემითა და ცოცხალი ჟოლოთი.',
+        enDesc: 'Crisp puff pastry layered with Sicilian pistachio cream and fresh raspberries.',
+        gel: 19.00, usd: 7.20
+      },
+      {
+        id: 7, category: 'tea', meta: 'Botanical Infusion',
+        kaTitle: 'იმპერიული ერლ გრეი', enTitle: 'Imperial Earl Grey',
+        kaDesc: 'ცეილონის შავი ჩაი კალაბრიული ბერგამოტითა და ღიღილოს ფურცლებით.',
+        enDesc: 'Ceylon black tea scented with Calabrian bergamot and blue cornflower petals.',
+        gel: 11.00, usd: 4.20
+      },
+      {
+        id: 8, category: 'tea', meta: 'Cold Brew',
+        kaTitle: 'ცივი ბრიუ ტონიკით', enTitle: 'Reserve Cold Brew Tonic',
+        kaDesc: '16 საათის განმავლობაში დაყენებული ცივი ყავა ბოტანიკური ტონიკითა და ლაიმით.',
+        enDesc: '16-hour slow-steeped cold brew served over botanical tonic and fresh lime.',
+        gel: 15.00, usd: 5.60
+      }
+    ];
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = activeCategory === 'all' ? menuData : menuData.filter(item => item.category === activeCategory);
+      grid.innerHTML = filtered.map(item => {
+        const title = cafeLang === 'en' ? item.enTitle : item.kaTitle;
+        const desc = cafeLang === 'en' ? item.enDesc : item.kaDesc;
+        const price = cafeLang === 'en' ? `$${item.usd.toFixed(2)}` : `${item.gel.toFixed(2)} ₾`;
+        const btnLabel = cafeLang === 'en' ? '+ Order' : '+ შეკვეთა';
+        return `
+          <div class="menu-card luxury-box">
+            <svg class="corner-filigree cf-tl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+            <svg class="corner-filigree cf-tr" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+            <svg class="corner-filigree cf-bl" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+            <svg class="corner-filigree cf-br" viewBox="0 0 40 40" fill="none" stroke="#d4af37" stroke-width="1.2"><path d="M2 30 C2 12, 12 2, 30 2 M2 18 C10 18, 18 10, 18 2"/></svg>
+            <div>
+              <div class="card-meta">${item.meta}</div>
+              <h3>${title}</h3>
+              <p>${desc}</p>
+            </div>
+            <div class="card-footer">
+              <span class="price">${price}</span>
+              <button class="add-order-btn" onclick="addToCart(${item.id})">${btnLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterMenu(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu();
+    }
+
+    // ბარისტას გემოს გიდი
+    function recommendCoffee(mood, btn) {
+      activeMood = mood;
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('somResult');
+      box.classList.add('visible');
+
+      const map = { floral: 1, bold: 3, creamy: 2, fresh: 8 };
+      const item = menuData.find(i => i.id === map[mood]);
+      const title = cafeLang === 'en' ? item.enTitle : item.kaTitle;
+      const desc = cafeLang === 'en' ? item.enDesc : item.kaDesc;
+      const price = cafeLang === 'en' ? `$${item.usd.toFixed(2)}` : `${item.gel.toFixed(2)} ₾`;
+      const heading = cafeLang === 'en' ? 'Barista Recommendation:' : 'ბარისტას რეკომენდაცია:';
+      const addLbl = cafeLang === 'en' ? 'Add to Pre-Order' : 'შეკვეთაში დამატება';
+
+      box.innerHTML = `
+        <div style="font-family:'Playfair Display',serif; color:#d4af37; font-size:15px; margin-bottom:6px;">${heading}</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:24px; color:#f4ece1; margin-bottom:8px;">${title} — <span style="color:#d4af37;">${price}</span></h3>
+        <p style="color:#cfc2b0; font-size:14px; margin-bottom:16px;">${desc}</p>
+        <button class="add-order-btn" onclick="addToCart(${item.id})">+ ${addLbl}</button>
+      `;
+    }
+
+    // კალათის ფუნქციები
+    function addToCart(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, c) => sum + c.qty, 0);
+      document.getElementById('cartCount').innerText = totalCount;
+
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:#bfae98; text-align:center; margin-top:40px;">${cafeLang === 'en' ? 'Your order list is empty.' : 'თქვენი კალათა ცარიელია.'}</p>`;
+        document.getElementById('cartTotalVal').innerText = cafeLang === 'en' ? '$0.00' : '0.00 ₾';
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map(c => {
+        const item = menuData.find(m => m.id === c.id);
+        const unit = cafeLang === 'en' ? item.usd : item.gel;
+        total += unit * c.qty;
+        const title = cafeLang === 'en' ? item.enTitle : item.kaTitle;
+        const priceStr = cafeLang === 'en' ? `$${(unit * c.qty).toFixed(2)}` : `${(unit * c.qty).toFixed(2)} ₾`;
+        return `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-title">${title}</div>
+              <div class="cart-item-sub">${priceStr}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${c.id}, -1)">-</button>
+              <span>${c.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${c.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalVal').innerText = cafeLang === 'en' ? `$${total.toFixed(2)}` : `${total.toFixed(2)} ₾`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartOverlay').classList.toggle('open', open);
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+      document.getElementById('orderConfirmMsg').innerText = '';
+    }
+
+    function submitPreOrder() {
+      const msg = document.getElementById('orderConfirmMsg');
+      const name = document.getElementById('orderGuestName').value.trim();
+      const time = document.getElementById('orderPickupTime').value;
+
+      if (cart.length === 0) {
+        msg.innerText = cafeLang === 'en' ? 'Please add items first.' : 'ჯერ აირჩიეთ სასმელი ან დესერტი.';
+        return;
+      }
+      if (!name || !time) {
+        msg.innerText = cafeLang === 'en' ? 'Please enter your name and pickup time.' : 'მიუთითეთ სახელი და მოსვლის დრო.';
+        return;
+      }
+
+      msg.innerText = cafeLang === 'en'
+        ? `✔ Thank you, ${name}! Your order will be freshly prepared for ${time}.`
+        : `✔ გმადლობთ, ${name}! თქვენი შეკვეთა გამზადდება ${time} საათისთვის.`;
+      cart = [];
+      updateCartUI();
+    }
+
+    // აუდიო სცენარი
     let isSoundActive = false;
     let stepTimer = null;
-
     const doorSound = document.getElementById('audioDoor');
     const coffeeShopSound = document.getElementById('audioCoffeeShop');
 
@@ -647,14 +1247,14 @@
 
       doorSound.currentTime = 0;
       doorSound.volume = 0.40;
-      doorSound.play().catch(err => console.log('Door audio error:', err));
+      doorSound.play().catch(() => {});
       text.innerText = cafeLang === 'en' ? 'Door opening...' : 'კარი გაიღო...';
 
       stepTimer = setTimeout(() => {
         if (!isSoundActive) return;
         coffeeShopSound.currentTime = 0;
         coffeeShopSound.volume = 0.15;
-        coffeeShopSound.play().catch(err => console.log('Cafe audio error:', err));
+        coffeeShopSound.play().catch(() => {});
         text.innerText = cafeLang === 'en' ? 'Ambience: ON' : 'კაფეს ხმა: ON';
       }, 1800);
     }
@@ -664,22 +1264,18 @@
       const text = document.getElementById('soundText');
       isSoundActive = false;
       clearTimeout(stepTimer);
-
       doorSound.pause();
       coffeeShopSound.pause();
-
       btn.classList.remove('playing');
       text.innerText = cafeLang === 'en' ? 'Enter Cafe (Sound)' : 'შემოსვლა (ხმა)';
     }
 
     function toggleCafeSequence() {
-      if (!isSoundActive) {
-        startCafeSequence();
-      } else {
-        stopCafeSequence();
-      }
+      if (!isSoundActive) startCafeSequence();
+      else stopCafeSequence();
     }
 
+    // ენის გადართვა (KA / EN)
     function setCafeLang(lang) {
       cafeLang = lang;
       document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
@@ -689,27 +1285,53 @@
 
       if (lang === 'en') {
         text.innerText = isSoundActive ? 'Ambience: ON' : 'Enter Cafe (Sound)';
+        document.getElementById('cartBtnLabel').innerText = 'Order';
+        document.getElementById('nav-story').innerText = 'Heritage';
+        document.getElementById('nav-sommelier').innerText = 'Taste Guide';
         document.getElementById('nav-menu').innerText = 'Collection';
         document.getElementById('nav-booking').innerText = 'Reservation';
-        document.getElementById('nav-contact').innerText = 'Contact';
         document.getElementById('hero-sub').innerText = 'Rare Coffee Origins & Private Lounge';
         document.getElementById('hero-title').innerHTML = 'Coffee as an <span>Art Form</span>';
         document.getElementById('hero-desc').innerText = 'Rare single-origin roasted coffee, artisanal desserts, and an exquisite atmosphere for special gatherings.';
         document.getElementById('hero-btn').innerText = 'Reserve a Table';
+        document.getElementById('hero-btn-menu').innerText = 'Explore Menu';
+
+        document.getElementById('story-sub').innerText = 'Our Heritage & Craft';
+        document.getElementById('story-title').innerText = 'Our Philosophy';
+        document.getElementById('story-quote').innerText = '“Every cup of coffee is a quiet journey — from hand-picked harvest to the final aromatic drop.”';
+        document.getElementById('story-p1').innerText = 'Aroma Reserve was crafted for those who cherish tranquility, precision, and authentic flavors. We partner with family-owned estates across Ethiopia, Colombia, and Panama.';
+        document.getElementById('story-p2').innerText = 'In our roastery, beans are roasted in small batches to preserve delicate floral, dark cocoa, and caramel notes.';
+        document.getElementById('pil1-t').innerText = '✦ 100% Specialty Arabica';
+        document.getElementById('pil1-d').innerText = 'Only top-scoring (88+ points) seasonal micro-lot harvests.';
+        document.getElementById('pil2-t').innerText = '✦ Artisanal Small-Batch Roasting';
+        document.getElementById('pil2-d').innerText = 'Roasted weekly in-house for peak freshness and aromatic depth.';
+        document.getElementById('pil3-t').innerText = '✦ French Patisserie Craft';
+        document.getElementById('pil3-d').innerText = 'Desserts prepared daily with natural ingredients paired to our coffee profiles.';
+
+        document.getElementById('som-sub').innerText = 'Personal Coffee Sommelier';
+        document.getElementById('som-title').innerText = 'Discover Your Taste';
+        document.getElementById('som-prompt').innerText = 'Which flavor profile speaks to you today?';
+        document.getElementById('mood-floral').innerText = '🌸 Delicate & Floral';
+        document.getElementById('mood-bold').innerText = '🍫 Deep & Chocolaty';
+        document.getElementById('mood-creamy').innerText = '✨ Creamy & Vanilla';
+        document.getElementById('mood-fresh').innerText = '🌿 Crisp & Refreshing';
+
         document.getElementById('menu-sub').innerText = 'Signature Selection';
         document.getElementById('menu-title').innerText = 'Curated Collection';
-        document.getElementById('item1-title').innerText = 'Ethiopia Yirgacheffe';
-        document.getElementById('item1-desc').innerText = 'Hand-poured filter coffee with delicate notes of jasmine and bergamot.';
-        document.getElementById('item1-price').innerText = '$4.50';
-        document.getElementById('item2-title').innerText = 'Golden Latte';
-        document.getElementById('item2-desc').innerText = 'Double espresso infused with Madagascar vanilla and velvety micro-foam.';
-        document.getElementById('item2-price').innerText = '$5.20';
-        document.getElementById('item3-title').innerText = 'Truffle Tart';
-        document.getElementById('item3-desc').innerText = 'Rich Belgian dark chocolate ganache finished with edible gold leaf.';
-        document.getElementById('item3-price').innerText = '$6.80';
-        document.getElementById('item4-title').innerText = 'French Macarons';
-        document.getElementById('item4-desc').innerText = 'Assortment of four signature almond meringue macarons.';
-        document.getElementById('item4-price').innerText = '$6.00';
+        document.getElementById('flt-all').innerText = 'All';
+        document.getElementById('flt-coffee').innerText = 'Coffee';
+        document.getElementById('flt-dessert').innerText = 'Desserts';
+        document.getElementById('flt-tea').innerText = 'Tea & Cold';
+
+        document.getElementById('rev-sub').innerText = 'Guest Impressions';
+        document.getElementById('rev-title').innerText = 'Guest Reviews';
+        document.getElementById('rev1-text').innerText = '“The finest Ethiopia Yirgacheffe in town and an exquisitely calm setting for private meetings.”';
+        document.getElementById('rev1-author').innerText = '— Nino Kalandadze';
+        document.getElementById('rev2-text').innerText = '“The Truffle Tart paired with Golden Latte is a true work of art. Every detail radiates warmth.”';
+        document.getElementById('rev2-author').innerText = '— Giorgi Beridze';
+        document.getElementById('rev3-text').innerText = '“Pre-ordering is effortless — my freshly brewed coffee is waiting the moment I walk in.”';
+        document.getElementById('rev3-author').innerText = '— Elene Chavchavadze';
+
         document.getElementById('booking-sub').innerText = 'Private Reservation';
         document.getElementById('booking-title').innerText = 'Table Booking';
         document.getElementById('lbl-name').innerText = 'Full Name';
@@ -718,30 +1340,61 @@
         document.getElementById('stumrebisRaodenoba').placeholder = 'Guests count...';
         document.getElementById('lbl-time').innerText = 'Preferred Time';
         document.getElementById('booking-btn').innerText = 'Confirm Booking';
+
+        document.getElementById('cart-title').innerText = 'Pre-Order';
+        document.getElementById('cart-total-lbl').innerText = 'Total:';
+        document.getElementById('orderGuestName').placeholder = 'Your name...';
+        document.getElementById('confirmOrderBtn').innerText = 'Place Pre-Order';
         document.getElementById('footer-text').innerHTML = '📍 34 Chavchavadze Ave &nbsp;•&nbsp; 📞 +995 555 00 11 22 &nbsp;•&nbsp; 🕒 10:00 – 00:00';
       } else {
         text.innerText = isSoundActive ? 'კაფეს ხმა: ON' : 'შემოსვლა (ხმა)';
+        document.getElementById('cartBtnLabel').innerText = 'შეკვეთა';
+        document.getElementById('nav-story').innerText = 'ისტორია';
+        document.getElementById('nav-sommelier').innerText = 'გემოს გიდი';
         document.getElementById('nav-menu').innerText = 'კოლექცია';
         document.getElementById('nav-booking').innerText = 'რეზერვაცია';
-        document.getElementById('nav-contact').innerText = 'კონტაქტი';
         document.getElementById('hero-sub').innerText = 'Rare Coffee Origins & Private Lounge';
         document.getElementById('hero-title').innerHTML = 'ყავა, როგორც <span>ხელოვნების ნიმუში</span>';
         document.getElementById('hero-desc').innerText = 'იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და დახვეწილი ატმოსფერო განსაკუთრებული შეხვედრებისთვის.';
         document.getElementById('hero-btn').innerText = 'მაგიდის რეზერვაცია';
+        document.getElementById('hero-btn-menu').innerText = 'კოლექციის ნახვა';
+
+        document.getElementById('story-sub').innerText = 'Our Heritage & Craft';
+        document.getElementById('story-title').innerText = 'ჩვენი ფილოსოფია';
+        document.getElementById('story-quote').innerText = '„ყოველი ფინჯანი ყავა არის პატარა მოგზაურობა — მარცვლის მოკრეფიდან ბოლო არომატულ წვეთამდე.“';
+        document.getElementById('story-p1').innerText = 'Aroma Reserve შეიქმნა მათთვის, ვინც აფასებს სიმშვიდეს, ხარისხსა და ავთენტურ გემოებს. ჩვენ ვთანამშრომლობთ ეთიოპიის, კოლუმბიისა და პანამის მცირე საოჯახო პლანტაციებთან, სადაც თითოეული მარცვალი ხელით ირჩევა.';
+        document.getElementById('story-p2').innerText = 'ჩვენს სახელოსნოში მარცვლები მცირე პარტიებად იხალება, რათა შეინარჩუნოს ბუნებრივი ყვავილოვანი, შოკოლადისა და კარამელის ნოტები.';
+        document.getElementById('pil1-t').innerText = '✦ 100% Specialty არაბიკა';
+        document.getElementById('pil1-d').innerText = 'მხოლოდ უმაღლესი შეფასების (88+ ქულა) მქონე სეზონური მოსავალი.';
+        document.getElementById('pil2-t').innerText = '✦ საავტორო მოხალვა';
+        document.getElementById('pil2-d').innerText = 'ყოველკვირეული მოხალვა ადგილზე, სიახლისა და არომატის სრული სიმდიდრისთვის.';
+        document.getElementById('pil3-t').innerText = '✦ ფრანგული საკონდიტრო ხელოვნება';
+        document.getElementById('pil3-d').innerText = 'დესერტები მზადდება ნატურალური ინგრედიენტებით, სპეციალურად ყავის გემოებთან შესახამებლად.';
+
+        document.getElementById('som-sub').innerText = 'Personal Coffee Sommelier';
+        document.getElementById('som-title').innerText = 'შეარჩიეთ თქვენი გემო';
+        document.getElementById('som-prompt').innerText = 'როგორი არომატისკენ მიგიწევთ გული დღეს?';
+        document.getElementById('mood-floral').innerText = '🌸 ნაზი და ყვავილოვანი';
+        document.getElementById('mood-bold').innerText = '🍫 ღრმა და შოკოლადის';
+        document.getElementById('mood-creamy').innerText = '✨ კრემოვანი და ვანილის';
+        document.getElementById('mood-fresh').innerText = '🌿 მსუბუქი და გამაგრილებელი';
+
         document.getElementById('menu-sub').innerText = 'Signature Selection';
         document.getElementById('menu-title').innerText = 'რჩეული კოლექცია';
-        document.getElementById('item1-title').innerText = 'ეთიოპია ირგაჩეფე';
-        document.getElementById('item1-desc').innerText = 'ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.';
-        document.getElementById('item1-price').innerText = '12.00 ₾';
-        document.getElementById('item2-title').innerText = 'ოქროს ლატე';
-        document.getElementById('item2-desc').innerText = 'ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.';
-        document.getElementById('item2-price').innerText = '14.00 ₾';
-        document.getElementById('item3-title').innerText = 'ტრიუფელის ტარტი';
-        document.getElementById('item3-desc').innerText = 'ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.';
-        document.getElementById('item3-price').innerText = '18.00 ₾';
-        document.getElementById('item4-title').innerText = 'ფრანგული მაკარონი';
-        document.getElementById('item4-desc').innerText = 'ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.';
-        document.getElementById('item4-price').innerText = '16.00 ₾';
+        document.getElementById('flt-all').innerText = 'ყველა';
+        document.getElementById('flt-coffee').innerText = 'ყავა';
+        document.getElementById('flt-dessert').innerText = 'დესერტები';
+        document.getElementById('flt-tea').innerText = 'ჩაი და ცივი';
+
+        document.getElementById('rev-sub').innerText = 'Guest Impressions';
+        document.getElementById('rev-title').innerText = 'სტუმრების შთაბეჭდილებები';
+        document.getElementById('rev1-text').innerText = '„ქალაქში საუკეთესო ეთიოპია ირგაჩეფე და საოცრად მშვიდი ატმოსფერო საქმიანი შეხვედრებისთვის.“';
+        document.getElementById('rev1-author').innerText = '— ნინო კალანდაძე';
+        document.getElementById('rev2-text').innerText = '„ტრიუფელის ტარტი და ოქროს ლატე ნამდვილი ხელოვნების ნიმუშია. ყოველი დეტალი სითბოთი და გემოვნებითაა შექმნილი.“';
+        document.getElementById('rev2-author').innerText = '— გიორგი ბერიძე';
+        document.getElementById('rev3-text').innerText = '„წინასწარი შეკვეთის ფუნქცია ძალიან მოსახერხებელია — დილით შესვლისთანავე ახლად მოდუღებული ყავა მხვდება.“';
+        document.getElementById('rev3-author').innerText = '— ელენე ჭავჭავაძე';
+
         document.getElementById('booking-sub').innerText = 'Private Reservation';
         document.getElementById('booking-title').innerText = 'მაგიდის დაჯავშნა';
         document.getElementById('lbl-name').innerText = 'სახელი და გვარი';
@@ -750,7 +1403,19 @@
         document.getElementById('stumrebisRaodenoba').placeholder = 'პერსონათა რაოდენობა...';
         document.getElementById('lbl-time').innerText = 'დრო';
         document.getElementById('booking-btn').innerText = 'რეზერვაციის დადასტურება';
+
+        document.getElementById('cart-title').innerText = 'წინასწარი შეკვეთა';
+        document.getElementById('cart-total-lbl').innerText = 'სულ:';
+        document.getElementById('orderGuestName').placeholder = 'თქვენი სახელი...';
+        document.getElementById('confirmOrderBtn').innerText = 'შეკვეთის გაფორმება';
         document.getElementById('footer-text').innerHTML = '📍 ჭავჭავაძის გამზირი №34 &nbsp;•&nbsp; 📞 +995 555 00 11 22 &nbsp;•&nbsp; 🕒 10:00 – 00:00';
+      }
+
+      renderMenu();
+      updateCartUI();
+      if (activeMood) {
+        const activeBtn = document.querySelector('.mood-btn.active');
+        if (activeBtn) recommendCoffee(activeMood, activeBtn);
       }
     }
 
@@ -778,6 +1443,10 @@
         }
       }
     }
+
+    // საწყისი ჩატვირთვა
+    renderMenu();
+    updateCartUI();
   </script>
 
 </body>
