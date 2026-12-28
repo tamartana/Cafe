@@ -16,7 +16,7 @@
       scroll-behavior: smooth;
     }
 
-    /* მდიდრული, მყუდრო მუქი შოკოლადისფერი და თბილი კრაფტის ფონი (Quiet Luxury) */
+    /* მდიდრული, მყუდრო მუქი შოკოლადისფერი ფონი (Quiet Luxury) */
     body {
       background-color: #24160e;
       background-image: 
@@ -29,7 +29,7 @@
       overflow-x: hidden;
     }
 
-    /* მდიდრული ნავიგაცია */
+    /* ნავიგაცია */
     header {
       display: flex;
       justify-content: space-between;
@@ -42,6 +42,8 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      flex-wrap: wrap;
+      gap: 14px;
     }
     .logo {
       font-family: 'Playfair Display', serif;
@@ -65,6 +67,7 @@
       display: flex;
       align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
     nav a {
       font-family: 'BPG Nino Elite Cond', serif;
@@ -94,7 +97,7 @@
       width: 100%;
     }
 
-    /* მდიდრული ხმის მართვა */
+    /* ხმისა და ენის ღილაკები */
     .sound-btn {
       background: transparent;
       border: 1px solid rgba(212, 175, 55, 0.45);
@@ -206,7 +209,7 @@
       box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
     }
 
-    /* დახვეწილი ოქროსფერი გრავირებული ილუსტრაცია */
+    /* ოქროსფერი გრავირებული ილუსტრაცია */
     .hero-illustration {
       width: 440px;
       opacity: 0.85;
@@ -248,7 +251,7 @@
       font-size: 14px;
     }
 
-    /* მენიუს მდიდრული ბარათები */
+    /* მენიუს ბარათები */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -317,7 +320,7 @@
       color: #d4af37;
     }
 
-    /* მდიდრული რეზერვაციის ფორმა */
+    /* რეზერვაციის ფორმა */
     .booking-wrapper {
       display: flex;
       align-items: center;
@@ -409,7 +412,7 @@
 </head>
 <body>
 
-  <!-- აუდიო ფაილები -->
+  <!-- აუდიო ფაილები (Cafe-site საქაღალდეში უნდა იდოს door.mp3 და coffeeshop.mp3) -->
   <audio id="audioDoor" src="door.mp3" preload="auto"></audio>
   <audio id="audioCoffeeShop" src="coffeeshop.mp3" loop preload="auto"></audio>
 
@@ -439,9 +442,9 @@
         <p id="hero-desc">იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და დახვეწილი ატმოსფერო განსაკუთრებული შეხვედრებისთვის.</p>
         <a href="#booking" class="btn-luxury" id="hero-btn">მაგიდის რეზერვაცია</a>
       </div>
-      <!-- მდიდრული ოქროსფერი ვინტაჟური გრავირება -->
+
+      <!-- ოქროსფერი ვინტაჟური გრავირება -->
       <svg class="hero-illustration" viewBox="0 0 400 360" fill="none" stroke="#d4af37" stroke-width="1.2">
-        <!-- გრავირებული ორთქლიანი ყავის ფინჯანი და ლამბაქი -->
         <path d="M120 220 C120 280, 280 280, 280 220 Z" stroke-width="1.8"/>
         <ellipse cx="200" cy="220" rx="80" ry="12"/>
         <path d="M280 230 C310 230, 310 255, 280 255" stroke-width="1.5"/>
@@ -450,7 +453,6 @@
         <path d="M165 190 C160 170, 180 150, 175 125" stroke-dasharray="3 3"/>
         <path d="M200 185 C195 160, 215 140, 210 115"/>
         <path d="M235 190 C230 170, 250 150, 245 125" stroke-dasharray="3 3"/>
-        <!-- დეკორატიული ორნამენტული ჩარჩო -->
         <path d="M40 30 L360 30 L360 330 L40 330 Z" stroke="rgba(212, 175, 55, 0.2)"/>
         <path d="M45 35 L355 35 L355 325 L45 325 Z" stroke="rgba(212, 175, 55, 0.3)"/>
         <path d="M30 40 L55 40 M345 40 L370 40 M30 320 L55 320 M345 320 L370 320"/>
@@ -545,4 +547,142 @@
       isSoundActive = true;
       btn.classList.add('playing');
 
-      //
+      // 1. კარის ზარის წკრიალი
+      doorSound.currentTime = 0;
+      doorSound.volume = 0.40;
+      doorSound.play().catch(err => console.log('Door audio error:', err));
+      text.innerText = cafeLang === 'en' ? 'Door opening...' : 'კარი გაიღო...';
+
+      // 2. 1.8 წამში ირთვება კაფეს მშვიდი ფონური ატმოსფერო
+      stepTimer = setTimeout(() => {
+        if (!isSoundActive) return;
+        coffeeShopSound.currentTime = 0;
+        coffeeShopSound.volume = 0.15;
+        coffeeShopSound.play().catch(err => console.log('Cafe audio error:', err));
+        text.innerText = cafeLang === 'en' ? 'Ambience: ON' : 'კაფეს ხმა: ON';
+      }, 1800);
+    }
+
+    function stopCafeSequence() {
+      const btn = document.getElementById('soundToggle');
+      const text = document.getElementById('soundText');
+      isSoundActive = false;
+      clearTimeout(stepTimer);
+
+      doorSound.pause();
+      coffeeShopSound.pause();
+
+      btn.classList.remove('playing');
+      text.innerText = cafeLang === 'en' ? 'Enter Cafe (Sound)' : 'შემოსვლა (ხმა)';
+    }
+
+    function toggleCafeSequence() {
+      if (!isSoundActive) {
+        startCafeSequence();
+      } else {
+        stopCafeSequence();
+      }
+    }
+
+    function setCafeLang(lang) {
+      cafeLang = lang;
+      document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('javshnisPasuxi').innerText = '';
+      const text = document.getElementById('soundText');
+
+      if (lang === 'en') {
+        text.innerText = isSoundActive ? 'Ambience: ON' : 'Enter Cafe (Sound)';
+        document.getElementById('nav-menu').innerText = 'Collection';
+        document.getElementById('nav-booking').innerText = 'Reservation';
+        document.getElementById('nav-contact').innerText = 'Contact';
+        document.getElementById('hero-sub').innerText = 'Rare Coffee Origins & Private Lounge';
+        document.getElementById('hero-title').innerHTML = 'Coffee as an <span>Art Form</span>';
+        document.getElementById('hero-desc').innerText = 'Rare single-origin roasted coffee, artisanal desserts, and an exquisite atmosphere for special gatherings.';
+        document.getElementById('hero-btn').innerText = 'Reserve a Table';
+        document.getElementById('menu-sub').innerText = 'Signature Selection';
+        document.getElementById('menu-title').innerText = 'Curated Collection';
+        document.getElementById('item1-title').innerText = 'Ethiopia Yirgacheffe';
+        document.getElementById('item1-desc').innerText = 'Hand-poured filter coffee with delicate notes of jasmine and bergamot.';
+        document.getElementById('item1-price').innerText = '$4.50';
+        document.getElementById('item2-title').innerText = 'Golden Latte';
+        document.getElementById('item2-desc').innerText = 'Double espresso infused with Madagascar vanilla and velvety micro-foam.';
+        document.getElementById('item2-price').innerText = '$5.20';
+        document.getElementById('item3-title').innerText = 'Truffle Tart';
+        document.getElementById('item3-desc').innerText = 'Rich Belgian dark chocolate ganache finished with edible gold leaf.';
+        document.getElementById('item3-price').innerText = '$6.80';
+        document.getElementById('item4-title').innerText = 'French Macarons';
+        document.getElementById('item4-desc').innerText = 'Assortment of four signature almond meringue macarons.';
+        document.getElementById('item4-price').innerText = '$6.00';
+        document.getElementById('booking-sub').innerText = 'Private Reservation';
+        document.getElementById('booking-title').innerText = 'Table Booking';
+        document.getElementById('lbl-name').innerText = 'Full Name';
+        document.getElementById('stumrisSaxeli').placeholder = 'e.g. Alexander...';
+        document.getElementById('lbl-guests').innerText = 'Number of Guests';
+        document.getElementById('stumrebisRaodenoba').placeholder = 'Guests count...';
+        document.getElementById('lbl-time').innerText = 'Preferred Time';
+        document.getElementById('booking-btn').innerText = 'Confirm Booking';
+        document.getElementById('footer-text').innerHTML = '📍 34 Chavchavadze Ave &nbsp;•&nbsp; 📞 +995 555 00 11 22 &nbsp;•&nbsp; 🕒 10:00 – 00:00';
+      } else {
+        text.innerText = isSoundActive ? 'კაფეს ხმა: ON' : 'შემოსვლა (ხმა)';
+        document.getElementById('nav-menu').innerText = 'კოლექცია';
+        document.getElementById('nav-booking').innerText = 'რეზერვაცია';
+        document.getElementById('nav-contact').innerText = 'კონტაქტი';
+        document.getElementById('hero-sub').innerText = 'Rare Coffee Origins & Private Lounge';
+        document.getElementById('hero-title').innerHTML = 'ყავა, როგორც <span>ხელოვნების ნიმუში</span>';
+        document.getElementById('hero-desc').innerText = 'იშვიათი ჯიშის მოხალული ყავა, ავტორისეული დესერტები და დახვეწილი ატმოსფერო განსაკუთრებული შეხვედრებისთვის.';
+        document.getElementById('hero-btn').innerText = 'მაგიდის რეზერვაცია';
+        document.getElementById('menu-sub').innerText = 'Signature Selection';
+        document.getElementById('menu-title').innerText = 'რჩეული კოლექცია';
+        document.getElementById('item1-title').innerText = 'ეთიოპია ირგაჩეფე';
+        document.getElementById('item1-desc').innerText = 'ხელით მოდუღებული ყავა ჟასმინისა და ბერგამოტის ნაზი ნოტებით.';
+        document.getElementById('item1-price').innerText = '12.00 ₾';
+        document.getElementById('item2-title').innerText = 'ოქროს ლატე';
+        document.getElementById('item2-desc').innerText = 'ორმაგი ესპრესო მადაგასკარის ვანილითა და ნაზი რძის ქაფით.';
+        document.getElementById('item2-price').innerText = '14.00 ₾';
+        document.getElementById('item3-title').innerText = 'ტრიუფელის ტარტი';
+        document.getElementById('item3-desc').innerText = 'ბელგიური შავი შოკოლადის განაში ოქროს ფურცლის დეკორით.';
+        document.getElementById('item3-price').innerText = '18.00 ₾';
+        document.getElementById('item4-title').innerText = 'ფრანგული მაკარონი';
+        document.getElementById('item4-desc').innerText = 'ნუშის ფქვილზე დამზადებული ოთხი გამორჩეული გემოს ნაკრები.';
+        document.getElementById('item4-price').innerText = '16.00 ₾';
+        document.getElementById('booking-sub').innerText = 'Private Reservation';
+        document.getElementById('booking-title').innerText = 'მაგიდის დაჯავშნა';
+        document.getElementById('lbl-name').innerText = 'სახელი და გვარი';
+        document.getElementById('stumrisSaxeli').placeholder = 'მაგ. ალექსანდრე...';
+        document.getElementById('lbl-guests').innerText = 'სტუმრების რაოდენობა';
+        document.getElementById('stumrebisRaodenoba').placeholder = 'პერსონათა რაოდენობა...';
+        document.getElementById('lbl-time').innerText = 'დრო';
+        document.getElementById('booking-btn').innerText = 'რეზერვაციის დადასტურება';
+        document.getElementById('footer-text').innerHTML = '📍 ჭავჭავაძის გამზირი №34 &nbsp;•&nbsp; 📞 +995 555 00 11 22 &nbsp;•&nbsp; 🕒 10:00 – 00:00';
+      }
+    }
+
+    function dajavshne() {
+      let saxeli = document.getElementById("stumrisSaxeli").value;
+      let raodenoba = document.getElementById("stumrebisRaodenoba").value;
+      let dro = document.getElementById("dro").value;
+      let pasuxi = document.getElementById("javshnisPasuxi");
+
+      if (cafeLang === 'en') {
+        if (saxeli === "" || raodenoba <= 0 || dro === "") {
+          pasuxi.innerText = "✖ Please fill in all required fields.";
+          pasuxi.style.color = "#d4af37";
+        } else {
+          pasuxi.innerText = "✔ Dear " + saxeli + ", your reservation for " + raodenoba + " guests is confirmed for " + dro + ".";
+          pasuxi.style.color = "#d4af37";
+        }
+      } else {
+        if (saxeli === "" || raodenoba <= 0 || dro === "") {
+          pasuxi.innerText = "✖ გთხოვთ, შეავსოთ ყველა ველი.";
+          pasuxi.style.color = "#d4af37";
+        } else {
+          pasuxi.innerText = "✔ პატივცემულო " + saxeli + ", თქვენი რეზერვაცია (" + raodenoba + " პერსონა) დადასტურებულია " + dro + " საათზე.";
+          pasuxi.style.color = "#d4af37";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
